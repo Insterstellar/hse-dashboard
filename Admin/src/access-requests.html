@@ -1,0 +1,350 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Access Requests"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Access Requests"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Access Requests</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">Access Requests</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Cards -->
+                        <div class="row mt-3">
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1" id="totalRequests">0</h5>
+                                                <p class="text-muted mb-0">Total Requests</p>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <div class="avatar-sm rounded-circle bg-primary mini-stat-icon">
+                                                    <span class="avatar-title rounded-circle bg-primary">
+                                                        <i class="bx bx-user-plus font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1" id="pendingRequests">0</h5>
+                                                <p class="text-muted mb-0">Pending Approval</p>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <div class="avatar-sm rounded-circle bg-warning mini-stat-icon">
+                                                    <span class="avatar-title rounded-circle bg-warning">
+                                                        <i class="bx bx-time font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1" id="approvedRequests">0</h5>
+                                                <p class="text-muted mb-0">Approved</p>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <div class="avatar-sm rounded-circle bg-success mini-stat-icon">
+                                                    <span class="avatar-title rounded-circle bg-success">
+                                                        <i class="bx bx-check font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start">
+                                            <div class="flex-grow-1">
+                                                <h5 class="mb-1" id="rejectedRequests">0</h5>
+                                                <p class="text-muted mb-0">Rejected</p>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <div class="avatar-sm rounded-circle bg-danger mini-stat-icon">
+                                                    <span class="avatar-title rounded-circle bg-danger">
+                                                        <i class="bx bx-x font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Access Requests List -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="flex-grow-1">
+                                                <h5 class="card-title">Access Requests</h5>
+                                            </div>
+                                            <div class="flex-shrink-0">
+                                                <button type="button" class="btn btn-sm btn-primary" onclick="loadRequests()">
+                                                    <i class="bx bx-refresh align-middle"></i> Refresh
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Filters -->
+                                        <div class="row mb-3">
+                                            <div class="col-md-4">
+                                                <input type="text" class="form-control" id="searchInput" 
+                                                    placeholder="Search by name or email..." onkeyup="applyFilters()">
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select" id="statusFilter" onchange="applyFilters()">
+                                                    <option value="">All Status</option>
+                                                    <option value="PENDING">Pending</option>
+                                                    <option value="APPROVED">Approved</option>
+                                                    <option value="REJECTED">Rejected</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <select class="form-select" id="roleFilter" onchange="applyFilters()">
+                                                    <option value="">All Roles</option>
+                                                    <option value="EHS_OFFICER">EHS Officer</option>
+                                                    <option value="SUPERVISOR">Supervisor</option>
+                                                    <option value="WORKER">Worker</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="button" class="btn btn-secondary w-100" onclick="resetFilters()">
+                                                    <i class="bx bx-reset align-middle"></i> Reset
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div class="table-responsive">
+                                            <table class="table table-hover align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Applicant</th>
+                                                        <th>Email</th>
+                                                        <th>Requested Role</th>
+                                                        <th>Department</th>
+                                                        <th>Requested At</th>
+                                                        <th>Status</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="requestsTableBody">
+                                                    <tr>
+                                                        <td colspan="8" class="text-center py-4">
+                                                            <div class="spinner-border text-primary" role="status">
+                                                                <span class="visually-hidden">Loading...</span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <!-- Pagination -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12 col-md-5">
+                                                <div class="dataTables_info" id="requestsInfo">Showing 0 to 0 of 0 requests</div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-7">
+                                                <div class="dataTables_paginate">
+                                                    <ul class="pagination pagination-rounded justify-content-end" id="pagination"></ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        <!-- Request Detail Modal -->
+        <div class="modal fade" id="requestDetailModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Access Request Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="text-muted mb-2">Personal Information</h6>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold" style="width: 40%;">Full Name:</td>
+                                            <td id="detailFullName">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Username:</td>
+                                            <td id="detailUsername">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Email:</td>
+                                            <td id="detailEmail">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Phone:</td>
+                                            <td id="detailPhone">-</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-muted mb-2">Professional Information</h6>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold" style="width: 40%;">Requested Role:</td>
+                                            <td id="detailRole">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Department:</td>
+                                            <td id="detailDepartment">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Employee ID:</td>
+                                            <td id="detailEmployeeId">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Requested At:</td>
+                                            <td id="detailRequestedAt">-</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-2">Justification</h6>
+                                <p id="detailJustification" class="text-muted">-</p>
+                            </div>
+                        </div>
+                        <div class="row mt-3" id="reviewSection" style="display: none;">
+                            <div class="col-12">
+                                <h6 class="text-muted mb-2">Review Details</h6>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <td class="fw-bold" style="width: 20%;">Reviewed By:</td>
+                                            <td id="detailReviewedBy">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Reviewed At:</td>
+                                            <td id="detailReviewedAt">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="fw-bold">Comments:</td>
+                                            <td id="detailReviewComments">-</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <div id="modalActions"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reject Modal -->
+        <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Reject Access Request</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="rejectRequestId">
+                        <div class="mb-3">
+                            <label for="rejectReason" class="form-label">Reason for Rejection <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="rejectReason" rows="4" 
+                                placeholder="Please provide a reason for rejecting this request..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger" onclick="confirmReject()">
+                            <i class="bx bx-x align-middle me-1"></i> Reject Request
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/access-requests.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

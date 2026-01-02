@@ -1,0 +1,270 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Edit Inspection"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Edit Inspection"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Edit Inspection</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="inspections.html">Inspections</a></li>
+                                            <li class="breadcrumb-item active" id="breadcrumbInspectionId">Edit</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading inspection data...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inspection Form -->
+                        <div id="formContent" style="display: none;">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Inspection Information</h4>
+
+                                            <form id="inspectionForm" class="needs-validation" novalidate>
+                                                
+                                                <!-- Basic Information -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-information-line text-primary me-1"></i> Basic Information
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="title" class="form-label">Inspection Title <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="title" name="title" required>
+                                                        <div class="invalid-feedback">
+                                                            Please provide an inspection title.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                                                        <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                                                        <div class="invalid-feedback">
+                                                            Please provide a description.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="type" class="form-label">Inspection Type <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="type" name="type" required>
+                                                            <option value="">Select Type</option>
+                                                            <option value="ROUTINE">Routine</option>
+                                                            <option value="ANNUAL">Annual</option>
+                                                            <option value="SPECIAL">Special</option>
+                                                            <option value="AUDIT">Audit</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">
+                                                            Please select an inspection type.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="status" name="status" required>
+                                                            <option value="SCHEDULED">Scheduled</option>
+                                                            <option value="IN_PROGRESS">In Progress</option>
+                                                            <option value="COMPLETED">Completed</option>
+                                                            <option value="CANCELLED">Cancelled</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">
+                                                            Please select status.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="result" class="form-label">Result</label>
+                                                        <select class="form-select" id="result" name="result">
+                                                            <option value="">Not yet determined</option>
+                                                            <option value="PASS">Pass</option>
+                                                            <option value="FAIL">Fail</option>
+                                                            <option value="CONDITIONAL">Conditional</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Location Details -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-map-pin-line text-primary me-1"></i> Location Details
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="location" name="location" required>
+                                                        <div class="invalid-feedback">
+                                                            Please provide the location.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="area" class="form-label">Specific Area</label>
+                                                        <input type="text" class="form-control" id="area" name="area">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Findings & Results -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-file-text-line text-primary me-1"></i> Findings & Results
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="findings" class="form-label">Findings</label>
+                                                        <textarea class="form-control" id="findings" name="findings" rows="3"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="observations" class="form-label">Observations</label>
+                                                        <textarea class="form-control" id="observations" name="observations" rows="3"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="recommendations" class="form-label">Recommendations</label>
+                                                        <textarea class="form-control" id="recommendations" name="recommendations" rows="3"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="score" class="form-label">Score (%)</label>
+                                                        <input type="number" class="form-control" id="score" name="score" min="0" max="100">
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="passedChecks" class="form-label">Passed Checks</label>
+                                                        <input type="number" class="form-control" id="passedChecks" name="passedChecks" min="0">
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="totalChecks" class="form-label">Total Checks</label>
+                                                        <input type="number" class="form-control" id="totalChecks" name="totalChecks" min="0">
+                                                    </div>
+                                                </div>
+
+                                                <!-- Schedule & Assignment -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-calendar-line text-primary me-1"></i> Schedule & Assignment
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="scheduledDate" class="form-label">Scheduled Date & Time <span class="text-danger">*</span></label>
+                                                        <input type="datetime-local" class="form-control" id="scheduledDate" name="scheduledDate" required>
+                                                        <div class="invalid-feedback">
+                                                            Please provide the scheduled date.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="completedDate" class="form-label">Completed Date & Time</label>
+                                                        <input type="datetime-local" class="form-control" id="completedDate" name="completedDate">
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="inspectorId" class="form-label">Inspector <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="inspectorId" name="inspectorId" required>
+                                                            <option value="">Select Inspector</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">
+                                                            Please assign an inspector.
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Form Actions -->
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="d-flex gap-2 justify-content-end">
+                                                            <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                                                <i class="ri-close-line align-middle me-1"></i> Cancel
+                                                            </button>
+                                                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                                                <i class="ri-save-line align-middle me-1"></i> Update Inspection
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- HSE Core Scripts -->
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+
+        <!-- Page Script -->
+        <script src="assets/js/pages/inspection-edit.init.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

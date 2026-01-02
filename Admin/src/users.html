@@ -1,0 +1,221 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "User Management"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "User Management"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">User Management</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">User Management</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Cards -->
+                        <div class="row mt-3 mb-4">
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card mini-stat">
+                                    <div class="card-body">
+                                        <div class="d-flex">
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted fw-medium mb-2">Total Users</p>
+                                                <h4 class="mb-0" id="totalUsers">0</h4>
+                                            </div>
+                                            <div class="avatar-sm rounded-circle bg-primary align-self-center mini-stat-icon">
+                                                <span class="avatar-title rounded-circle bg-primary">
+                                                    <i class="bx bx-user font-size-24"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card mini-stat">
+                                    <div class="card-body">
+                                        <div class="d-flex">
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted fw-medium mb-2">Active Users</p>
+                                                <h4 class="mb-0" id="activeUsers">0</h4>
+                                            </div>
+                                            <div class="avatar-sm rounded-circle bg-success align-self-center mini-stat-icon">
+                                                <span class="avatar-title rounded-circle bg-success">
+                                                    <i class="bx bx-user-check font-size-24"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card mini-stat">
+                                    <div class="card-body">
+                                        <div class="d-flex">
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted fw-medium mb-2">Admins</p>
+                                                <h4 class="mb-0" id="adminCount">0</h4>
+                                            </div>
+                                            <div class="avatar-sm rounded-circle bg-danger align-self-center mini-stat-icon">
+                                                <span class="avatar-title rounded-circle bg-danger">
+                                                    <i class="bx bx-shield-quarter font-size-24"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card mini-stat">
+                                    <div class="card-body">
+                                        <div class="d-flex">
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted fw-medium mb-2">EHS Officers</p>
+                                                <h4 class="mb-0" id="ehsCount">0</h4>
+                                            </div>
+                                            <div class="avatar-sm rounded-circle bg-info align-self-center mini-stat-icon">
+                                                <span class="avatar-title rounded-circle bg-info">
+                                                    <i class="bx bx-user-plus font-size-24"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter and Actions -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row mb-3">
+                                            <div class="col-md-3">
+                                                <input type="text" class="form-control" id="searchInput" placeholder="Search users...">
+                                            </div>
+                                            <div class="col-md-2">
+                                                <select class="form-select" id="roleFilter">
+                                                    <option value="">All Roles</option>
+                                                    <option value="ADMIN">Admin</option>
+                                                    <option value="EHS_OFFICER">EHS Officer</option>
+                                                    <option value="SUPERVISOR">Supervisor</option>
+                                                    <option value="WORKER">Worker</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <select class="form-select" id="statusFilter">
+                                                    <option value="">All Status</option>
+                                                    <option value="true">Active</option>
+                                                    <option value="false">Inactive</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="d-flex gap-2">
+                                                    <button type="button" class="btn btn-primary" id="applyFilters">
+                                                        <i class="bx bx-filter-alt align-middle me-1"></i> Apply
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary" id="resetFilters">
+                                                        <i class="bx bx-refresh align-middle me-1"></i> Reset
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <a href="user-create.html" class="btn btn-success" id="addUserBtn" data-permission="users.create">
+                                                    <i class="bx bx-plus-circle align-middle me-1"></i> Add User
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <!-- Table -->
+                                        <div class="table-responsive">
+                                            <table class="table table-hover align-middle mb-0">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Name</th>
+                                                        <th>Email</th>
+                                                        <th>Role</th>
+                                                        <th>Department</th>
+                                                        <th>Status</th>
+                                                        <th>Last Login</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="usersTableBody">
+                                                    <tr>
+                                                        <td colspan="8" class="text-center py-4">
+                                                            <div class="spinner-border text-primary" role="status">
+                                                                <span class="visually-hidden">Loading...</span>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <!-- Pagination -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12 col-md-5">
+                                                <div class="dataTables_info" id="usersInfo">Showing 0 to 0 of 0 users</div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-7">
+                                                <div class="dataTables_paginate">
+                                                    <ul class="pagination pagination-rounded justify-content-end" id="pagination"></ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/users.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

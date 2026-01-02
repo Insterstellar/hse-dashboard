@@ -1,0 +1,268 @@
+/*
+ * HSE Management System - Custom Styles
+ * Application-specific styles and overrides
+ */
+
+/* Hide template unused sections by default */
+.template-unused {
+    display: none !important;
+}
+
+/* Role-based visibility (default hidden, shown by auth.js) */
+.role-admin,
+.role-ehs,
+.role-supervisor,
+.role-worker {
+    display: none;
+}
+
+/* Toast container positioning */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* Loading state for buttons */
+.btn.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+/* Badge color variants for HSE */
+.badge.bg-severity-low {
+    background-color: #198754 !important;
+}
+
+.badge.bg-severity-medium {
+    background-color: #ffc107 !important;
+}
+
+.badge.bg-severity-high {
+    background-color: #dc3545 !important;
+}
+
+.badge.bg-severity-critical {
+    background-color: #212529 !important;
+}
+
+/* Status badges */
+.badge.bg-status-open {
+    background-color: #0d6efd !important;
+}
+
+.badge.bg-status-in-progress {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+.badge.bg-status-closed {
+    background-color: #198754 !important;
+}
+
+.badge.bg-status-investigating {
+    background-color: #0dcaf0 !important;
+    color: #000 !important;
+}
+
+/* Quick action buttons */
+.quick-action-btn {
+    margin-bottom: 10px;
+}
+
+/* Stats cards enhancement */
+.stats-card {
+    transition: transform 0.2s;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Table row hover effect */
+.table tbody tr {
+    transition: background-color 0.2s;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0,0,0,0.02);
+}
+
+/* Action buttons group */
+.action-buttons .btn {
+    margin-right: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #toast-container {
+        right: 10px;
+        left: 10px;
+        top: 10px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        margin-bottom: 5px;
+        width: 100%;
+    }
+}
+
+/* Show template sections when body has dev-mode class */
+body.dev-mode .template-unused {
+    display: block !important;
+    opacity: 0.5;
+}
+
+/* HSE specific icons styling */
+.hse-icon-success {
+    color: #198754;
+}
+
+.hse-icon-warning {
+    color: #ffc107;
+}
+
+.hse-icon-danger {
+    color: #dc3545;
+}
+
+.hse-icon-info {
+    color: #0dcaf0;
+}
+
+/* Filter panel */
+.filter-panel {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 64px;
+    opacity: 0.3;
+    margin-bottom: 20px;
+}
+
+/* Quick Access Cards */
+.quick-access-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.quick-access-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-color: #1f58c7;
+}
+
+.quick-access-card .card-body {
+    padding: 1.5rem 1rem;
+}
+
+.quick-access-card h6 {
+    color: #495057;
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.quick-access-card:hover h6 {
+    color: #1f58c7;
+}
+
+/* Report Cards */
+.report-card {
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    cursor: pointer;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    border-color: transparent;
+}
+
+.report-card .card-body {
+    padding: 2rem 1.5rem;
+}
+
+.report-card i {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.report-card:hover i {
+    transform: scale(1.1);
+}
+
+/* Email Settings Styles */
+.setting-item {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border-left: 3px solid #0d6efd;
+    height: 100%;
+}
+
+.setting-item label {
+    display: block;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.setting-item label i {
+    margin-right: 8px;
+    color: #0d6efd;
+}
+
+.setting-value {
+    font-size: 16px;
+    color: #212529;
+    word-break: break-all;
+    font-weight: 500;
+}
+
+.setting-item small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8rem;
+}
+
+.email-config-status .alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.email-config-status .alert i {
+    font-size: 1.2rem;
+}
+
+/* Disable MetisMenu animations to prevent sidebar jumping */
+.vertical-menu .metismenu .mm-collapse,
+.vertical-menu .metismenu .mm-collapsing,
+.vertical-menu .metismenu .mm-show {
+    transition: none !important;
+    animation: none !important;
+}
+
+.vertical-menu .simplebar-content-wrapper {
+    scroll-behavior: auto !important;
+}

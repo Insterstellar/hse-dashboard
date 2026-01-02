@@ -1,0 +1,185 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Create User"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Create User"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Create User</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="users.html">Users</a></li>
+                                            <li class="breadcrumb-item active">Create</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Form -->
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <form id="userForm" class="needs-validation" novalidate>
+                                    
+                                    <!-- Basic Information -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Basic Information</h4>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="fullName" required 
+                                                        placeholder="Enter full name">
+                                                    <div class="invalid-feedback">Please enter full name</div>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="username" required 
+                                                        placeholder="Enter username">
+                                                    <div class="invalid-feedback">Please enter username</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                                    <input type="email" class="form-control" id="email" required 
+                                                        placeholder="Enter email address">
+                                                    <div class="invalid-feedback">Please enter valid email</div>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="phoneNumber" class="form-label">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="phoneNumber" 
+                                                        placeholder="Enter phone number">
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                                                    <input type="password" class="form-control" id="password" required 
+                                                        placeholder="Enter password" minlength="8">
+                                                    <div class="invalid-feedback">Password must be at least 8 characters</div>
+                                                    <small class="text-muted">Minimum 8 characters</small>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="confirmPassword" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                                    <input type="password" class="form-control" id="confirmPassword" required 
+                                                        placeholder="Confirm password">
+                                                    <div class="invalid-feedback">Passwords do not match</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Role & Department -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Role & Department</h4>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="role" class="form-label">Role <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="role" required>
+                                                        <option value="">Select role</option>
+                                                        <option value="ADMIN">Admin</option>
+                                                        <option value="EHS_OFFICER">EHS Officer</option>
+                                                        <option value="SUPERVISOR">Supervisor</option>
+                                                        <option value="WORKER">Worker</option>
+                                                    </select>
+                                                    <div class="invalid-feedback">Please select a role</div>
+                                                </div>
+
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="department" class="form-label">Department</label>
+                                                    <input type="text" class="form-control" id="department" 
+                                                        placeholder="Enter department">
+                                                </div>
+
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="employeeId" class="form-label">Employee ID</label>
+                                                    <input type="text" class="form-control" id="employeeId" 
+                                                        placeholder="Enter employee ID">
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" id="active" checked>
+                                                        <label class="form-check-label" for="active">
+                                                            Active User
+                                                        </label>
+                                                    </div>
+                                                    <small class="text-muted">User can log in when active</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Actions -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="d-flex gap-2">
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="ri-save-line align-middle me-1"></i> Create User
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" onclick="window.location.href='users.html'">
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/user-create.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

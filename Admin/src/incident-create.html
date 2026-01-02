@@ -1,0 +1,242 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Report New Incident"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Report New Incident"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Report New Incident</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="incidents.html">Incidents</a></li>
+                                            <li class="breadcrumb-item active">Report New</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Incident Form -->
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title mb-4">Incident Information</h4>
+
+                                        <form id="incidentForm" class="needs-validation" novalidate>
+                                            
+                                            <!-- Basic Information -->
+                                            <div class="row mb-4">
+                                                <div class="col-12">
+                                                    <h5 class="font-size-14 mb-3">
+                                                        <i class="ri-information-line text-primary me-1"></i> Basic Information
+                                                    </h5>
+                                                </div>
+
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="title" class="form-label">Incident Title <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="title" name="title" required 
+                                                           placeholder="Brief description of the incident">
+                                                    <div class="invalid-feedback">
+                                                        Please provide an incident title.
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="description" class="form-label">Detailed Description <span class="text-danger">*</span></label>
+                                                    <textarea class="form-control" id="description" name="description" rows="4" required
+                                                              placeholder="Provide detailed description of what happened, who was involved, and any immediate consequences"></textarea>
+                                                    <div class="invalid-feedback">
+                                                        Please provide a detailed description.
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="type" class="form-label">Incident Type <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="type" name="type" required>
+                                                        <option value="">Select Type</option>
+                                                        <option value="INJURY">Injury</option>
+                                                        <option value="NEAR_MISS">Near Miss</option>
+                                                        <option value="PROPERTY_DAMAGE">Property Damage</option>
+                                                        <option value="ENVIRONMENTAL">Environmental</option>
+                                                        <option value="OTHER">Other</option>
+                                                    </select>
+                                                    <div class="invalid-feedback">
+                                                        Please select an incident type.
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="severity" class="form-label">Severity <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="severity" name="severity" required>
+                                                        <option value="">Select Severity</option>
+                                                        <option value="LOW">Low</option>
+                                                        <option value="MEDIUM">Medium</option>
+                                                        <option value="HIGH">High</option>
+                                                        <option value="CRITICAL">Critical</option>
+                                                    </select>
+                                                    <div class="invalid-feedback">
+                                                        Please select severity level.
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                                                    <select class="form-select" id="status" name="status" required>
+                                                        <option value="OPEN">Open</option>
+                                                        <option value="IN_PROGRESS">In Progress</option>
+                                                        <option value="INVESTIGATING">Investigating</option>
+                                                        <option value="CLOSED">Closed</option>
+                                                    </select>
+                                                    <div class="invalid-feedback">
+                                                        Please select status.
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Location & Time -->
+                                            <div class="row mb-4">
+                                                <div class="col-12">
+                                                    <h5 class="font-size-14 mb-3">
+                                                        <i class="ri-map-pin-line text-primary me-1"></i> Location & Time
+                                                    </h5>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="location" class="form-label">Location <span class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" id="location" name="location" required 
+                                                           placeholder="Specific location where incident occurred">
+                                                    <div class="invalid-feedback">
+                                                        Please provide the location.
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="reportedAt" class="form-label">Date & Time of Incident <span class="text-danger">*</span></label>
+                                                    <input type="datetime-local" class="form-control" id="reportedAt" name="reportedAt" required>
+                                                    <div class="invalid-feedback">
+                                                        Please provide the incident date and time.
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Investigation Details (Optional) -->
+                                            <div class="row mb-4">
+                                                <div class="col-12">
+                                                    <h5 class="font-size-14 mb-3">
+                                                        <i class="ri-search-line text-primary me-1"></i> Investigation Details (Optional)
+                                                    </h5>
+                                                </div>
+
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="immediateAction" class="form-label">Immediate Action Taken</label>
+                                                    <textarea class="form-control" id="immediateAction" name="immediateAction" rows="3"
+                                                              placeholder="Describe any immediate actions taken to address the incident"></textarea>
+                                                </div>
+
+                                                <div class="col-md-12 mb-3">
+                                                    <label for="rootCause" class="form-label">Root Cause (if known)</label>
+                                                    <textarea class="form-control" id="rootCause" name="rootCause" rows="3"
+                                                              placeholder="Describe the root cause if already identified"></textarea>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="investigationStartedAt" class="form-label">Investigation Start Date</label>
+                                                    <input type="datetime-local" class="form-control" id="investigationStartedAt" name="investigationStartedAt">
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="investigationCompletedAt" class="form-label">Investigation Completion Date</label>
+                                                    <input type="datetime-local" class="form-control" id="investigationCompletedAt" name="investigationCompletedAt">
+                                                </div>
+                                            </div>
+
+                                            <!-- Assignment -->
+                                            <div class="row mb-4">
+                                                <div class="col-12">
+                                                    <h5 class="font-size-14 mb-3">
+                                                        <i class="ri-user-line text-primary me-1"></i> Assignment (Optional)
+                                                    </h5>
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="assignedToId" class="form-label">Assign To</label>
+                                                    <select class="form-select" id="assignedToId" name="assignedToId">
+                                                        <option value="">Select User</option>
+                                                    </select>
+                                                    <small class="text-muted">Leave blank to assign later</small>
+                                                </div>
+                                            </div>
+
+                                            <!-- Form Actions -->
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <div class="d-flex gap-2 justify-content-end">
+                                                        <button type="button" class="btn btn-secondary" onclick="window.location.href='incidents.html'">
+                                                            <i class="ri-close-line align-middle me-1"></i> Cancel
+                                                        </button>
+                                                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                                                            <i class="ri-save-line align-middle me-1"></i> Report Incident
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- HSE Core Scripts -->
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+
+        <!-- Page Script -->
+        <script src="assets/js/pages/incident-create.init.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

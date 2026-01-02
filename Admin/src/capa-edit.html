@@ -1,0 +1,267 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Edit CAPA"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Edit CAPA"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Edit CAPA</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="corrective-actions.html">CAPAs</a></li>
+                                            <li class="breadcrumb-item active" id="breadcrumbCapaId">Edit</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading CAPA data...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CAPA Form -->
+                        <div id="formContent" style="display: none;">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">CAPA Information</h4>
+
+                                            <form id="capaForm" class="needs-validation" novalidate>
+                                                
+                                                <!-- Basic Information -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-information-line text-primary me-1"></i> Basic Information
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="title" class="form-label">CAPA Title <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="title" name="title" required>
+                                                        <div class="invalid-feedback">
+                                                            Please provide a CAPA title.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                                                        <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                                                        <div class="invalid-feedback">
+                                                            Please provide a description.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="type" class="form-label">Type <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="type" name="type" required>
+                                                            <option value="">Select Type</option>
+                                                            <option value="CORRECTIVE">Corrective Action</option>
+                                                            <option value="PREVENTIVE">Preventive Action</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">
+                                                            Please select a type.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="priority" class="form-label">Priority <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="priority" name="priority" required>
+                                                            <option value="">Select Priority</option>
+                                                            <option value="LOW">Low</option>
+                                                            <option value="MEDIUM">Medium</option>
+                                                            <option value="HIGH">High</option>
+                                                            <option value="CRITICAL">Critical</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">
+                                                            Please select priority level.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="status" name="status" required>
+                                                            <option value="PENDING">Pending</option>
+                                                            <option value="IN_PROGRESS">In Progress</option>
+                                                            <option value="COMPLETED">Completed</option>
+                                                            <option value="VERIFIED">Verified</option>
+                                                            <option value="CLOSED">Closed</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">
+                                                            Please select status.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="incidentId" class="form-label">Related Incident</label>
+                                                        <select class="form-select" id="incidentId" name="incidentId">
+                                                            <option value="">Select Incident (Optional)</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Root Cause & Action -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-search-line text-primary me-1"></i> Root Cause & Action
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="rootCause" class="form-label">Root Cause</label>
+                                                        <textarea class="form-control" id="rootCause" name="rootCause" rows="3"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="proposedAction" class="form-label">Proposed Action <span class="text-danger">*</span></label>
+                                                        <textarea class="form-control" id="proposedAction" name="proposedAction" rows="3" required></textarea>
+                                                        <div class="invalid-feedback">
+                                                            Please provide the proposed action.
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Implementation Details -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-tools-line text-primary me-1"></i> Implementation Details
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="implementationPlan" class="form-label">Implementation Plan</label>
+                                                        <textarea class="form-control" id="implementationPlan" name="implementationPlan" rows="3"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="verificationMethod" class="form-label">Verification Method</label>
+                                                        <textarea class="form-control" id="verificationMethod" name="verificationMethod" rows="2"></textarea>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="completionDate" class="form-label">Completion Date</label>
+                                                        <input type="datetime-local" class="form-control" id="completionDate" name="completionDate">
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="verificationDate" class="form-label">Verification Date</label>
+                                                        <input type="datetime-local" class="form-control" id="verificationDate" name="verificationDate">
+                                                    </div>
+
+                                                    <div class="col-md-12 mb-3">
+                                                        <label for="actualOutcome" class="form-label">Actual Outcome</label>
+                                                        <textarea class="form-control" id="actualOutcome" name="actualOutcome" rows="2"></textarea>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Assignment & Due Date -->
+                                                <div class="row mb-4">
+                                                    <div class="col-12">
+                                                        <h5 class="font-size-14 mb-3">
+                                                            <i class="ri-user-line text-primary me-1"></i> Assignment & Timeline
+                                                        </h5>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="assignedToId" class="form-label">Assign To</label>
+                                                        <select class="form-select" id="assignedToId" name="assignedToId">
+                                                            <option value="">Select User</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="dueDate" class="form-label">Due Date <span class="text-danger">*</span></label>
+                                                        <input type="datetime-local" class="form-control" id="dueDate" name="dueDate" required>
+                                                        <div class="invalid-feedback">
+                                                            Please provide a due date.
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Form Actions -->
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="d-flex gap-2 justify-content-end">
+                                                            <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                                                <i class="ri-close-line align-middle me-1"></i> Cancel
+                                                            </button>
+                                                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                                                <i class="ri-save-line align-middle me-1"></i> Update CAPA
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- HSE Core Scripts -->
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+
+        <!-- Page Script -->
+        <script src="assets/js/pages/capa-edit.init.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

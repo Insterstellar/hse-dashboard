@@ -1,0 +1,295 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Edit Risk Assessment"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Edit Risk Assessment"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Edit Risk Assessment</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="risk-assessments.html">Risk Assessments</a></li>
+                                            <li class="breadcrumb-item active">Edit</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading assessment...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assessment Form -->
+                        <div id="content" style="display: none;">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <form id="assessmentForm" class="needs-validation" novalidate>
+                                        
+                                        <!-- Basic Information -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Basic Information</h4>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="title" class="form-label">Title <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="title" required 
+                                                            placeholder="e.g., Confined Space Entry Risk Assessment">
+                                                        <div class="invalid-feedback">Please enter a title</div>
+                                                    </div>
+
+                                                    <div class="col-md-3 mb-3">
+                                                        <label for="category" class="form-label">Category <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="category" required>
+                                                            <option value="">Select category</option>
+                                                            <option value="SAFETY">Safety</option>
+                                                            <option value="ENVIRONMENTAL">Environmental</option>
+                                                            <option value="HEALTH">Health</option>
+                                                            <option value="OPERATIONAL">Operational</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select a category</div>
+                                                    </div>
+
+                                                    <div class="col-md-3 mb-3">
+                                                        <label for="assessmentDate" class="form-label">Assessment Date <span class="text-danger">*</span></label>
+                                                        <input type="datetime-local" class="form-control" id="assessmentDate" required>
+                                                        <div class="invalid-feedback">Please select a date</div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="description" class="form-label">Description <span class="text-danger">*</span></label>
+                                                    <textarea class="form-control" id="description" rows="3" required 
+                                                        placeholder="Describe the activity or process being assessed"></textarea>
+                                                    <div class="invalid-feedback">Please enter a description</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Hazard Identification -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Hazard Identification</h4>
+                                                
+                                                <div class="mb-3">
+                                                    <label for="hazardDescription" class="form-label">Hazard Description <span class="text-danger">*</span></label>
+                                                    <textarea class="form-control" id="hazardDescription" rows="3" required 
+                                                        placeholder="Describe the hazards identified"></textarea>
+                                                    <div class="invalid-feedback">Please describe the hazards</div>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="existingControls" class="form-label">Existing Controls</label>
+                                                    <textarea class="form-control" id="existingControls" rows="3" 
+                                                        placeholder="List existing control measures in place"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Risk Analysis (Initial) -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Initial Risk Analysis</h4>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="likelihood" class="form-label">Likelihood (1-5) <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="likelihood" required>
+                                                            <option value="">Select</option>
+                                                            <option value="1">1 - Rare</option>
+                                                            <option value="2">2 - Unlikely</option>
+                                                            <option value="3">3 - Possible</option>
+                                                            <option value="4">4 - Likely</option>
+                                                            <option value="5">5 - Almost Certain</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select likelihood</div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="severity" class="form-label">Severity (1-5) <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="severity" required>
+                                                            <option value="">Select</option>
+                                                            <option value="1">1 - Insignificant</option>
+                                                            <option value="2">2 - Minor</option>
+                                                            <option value="3">3 - Moderate</option>
+                                                            <option value="4">4 - Major</option>
+                                                            <option value="5">5 - Catastrophic</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select severity</div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label class="form-label">Risk Score</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="riskScore" readonly>
+                                                            <span class="input-group-text" id="riskLevelBadge"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Control Measures -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Recommended Control Measures</h4>
+                                                
+                                                <div class="mb-3">
+                                                    <label for="recommendedControls" class="form-label">Recommended Controls <span class="text-danger">*</span></label>
+                                                    <textarea class="form-control" id="recommendedControls" rows="3" required 
+                                                        placeholder="List recommended control measures to mitigate the risk"></textarea>
+                                                    <div class="invalid-feedback">Please enter recommended controls</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Residual Risk -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Residual Risk (After Controls)</h4>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="residualLikelihood" class="form-label">Residual Likelihood (1-5) <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="residualLikelihood" required>
+                                                            <option value="">Select</option>
+                                                            <option value="1">1 - Rare</option>
+                                                            <option value="2">2 - Unlikely</option>
+                                                            <option value="3">3 - Possible</option>
+                                                            <option value="4">4 - Likely</option>
+                                                            <option value="5">5 - Almost Certain</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select residual likelihood</div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="residualSeverity" class="form-label">Residual Severity (1-5) <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="residualSeverity" required>
+                                                            <option value="">Select</option>
+                                                            <option value="1">1 - Insignificant</option>
+                                                            <option value="2">2 - Minor</option>
+                                                            <option value="3">3 - Moderate</option>
+                                                            <option value="4">4 - Major</option>
+                                                            <option value="5">5 - Catastrophic</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select residual severity</div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label class="form-label">Residual Risk Score</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="residualRiskScore" readonly>
+                                                            <span class="input-group-text" id="residualRiskLevelBadge"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Assignment and Review -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Assignment & Review Schedule</h4>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="assessorId" class="form-label">Assessor <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="assessorId" required>
+                                                            <option value="">Select assessor</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select an assessor</div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="nextReviewDate" class="form-label">Next Review Date</label>
+                                                        <input type="datetime-local" class="form-control" id="nextReviewDate">
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="status" class="form-label">Status <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="status" required>
+                                                            <option value="DRAFT">Draft</option>
+                                                            <option value="PENDING_REVIEW">Pending Review</option>
+                                                            <option value="APPROVED">Approved</option>
+                                                            <option value="REJECTED">Rejected</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select a status</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Actions -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="d-flex gap-2">
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="ri-save-line align-middle me-1"></i> Update Assessment
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                                        Cancel
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/risk-assessment-edit.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

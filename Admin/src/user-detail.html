@@ -1,0 +1,228 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "User Details"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "User Details"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">User Details</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="users.html">Users</a></li>
+                                            <li class="breadcrumb-item active" id="breadcrumbId">Details</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading user...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div id="content" style="display: none;">
+
+                            <!-- Action Buttons -->
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        <button type="button" class="btn btn-warning" id="resetPasswordBtn" data-permission="users.update">
+                                            <i class="bx bx-lock-open align-middle me-1"></i> Reset Password
+                                        </button>
+                                        <button type="button" class="btn btn-primary" id="editBtn" data-permission="users.update">
+                                            <i class="bx bx-edit align-middle me-1"></i> Edit
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" id="toggleStatusBtn" data-permission="users.activate">
+                                            <i class="bx bx-user-x align-middle me-1"></i> <span id="statusBtnText">Deactivate</span>
+                                        </button>
+                                        <button type="button" class="btn btn-danger" id="deleteBtn" data-permission="users.delete">
+                                            <i class="bx bx-trash align-middle me-1"></i> Delete
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="window.location.href='users.html'">
+                                            <i class="bx bx-arrow-back align-middle me-1"></i> Back
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-4">
+                                    <!-- User Profile Card -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="text-center">
+                                                <div class="avatar-xl mx-auto mb-3">
+                                                    <span class="avatar-title rounded-circle bg-soft-primary text-primary font-size-48" id="userAvatar">
+                                                        U
+                                                    </span>
+                                                </div>
+                                                <h5 class="mb-1" id="userName">-</h5>
+                                                <p class="text-muted mb-2" id="userEmail">-</p>
+                                                <div class="mb-3" id="userRole"></div>
+                                                <div id="userStatus"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Contact Info -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-4">Contact Information</h5>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Phone Number</p>
+                                                <p id="phoneNumber">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Department</p>
+                                                <p id="department">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-8">
+                                    <!-- Basic Information -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">User Information</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">User ID</p>
+                                                    <h5 id="userId">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Username</p>
+                                                    <h5 id="username">-</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Full Name</p>
+                                                    <h5 id="fullName">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Employee ID</p>
+                                                    <h5 id="employeeId">-</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Activity Information -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Activity Information</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Last Login</p>
+                                                    <p id="lastLogin">-</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Login Count</p>
+                                                    <p id="loginCount">-</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Account Created</p>
+                                                    <p id="createdAt">-</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Last Updated</p>
+                                                    <p id="updatedAt">-</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Recent Activity -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Recent Activity</h4>
+                                            <div id="recentActivity">
+                                                <p class="text-muted">No recent activity</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="errorState" style="display: none;">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body text-center py-5">
+                                            <i class="ri-error-warning-line font-size-48 text-danger d-block mb-3"></i>
+                                            <h5 class="text-danger">Failed to Load</h5>
+                                            <p class="text-muted" id="errorMessage">An error occurred.</p>
+                                            <button type="button" class="btn btn-primary mt-3" onclick="window.location.href='users.html'">
+                                                Back to List
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/user-detail.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

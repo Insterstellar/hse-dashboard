@@ -1,0 +1,242 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "My Profile"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "My Profile"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">
+                                        <i class="bx bx-user-circle align-middle me-2"></i>My Profile
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">Profile</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <!-- Profile Card -->
+                            <div class="col-xl-4">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="text-center">
+                                            <div class="avatar-xl mx-auto mb-3">
+                                                <span class="avatar-title rounded-circle bg-primary text-white font-size-48" id="profileAvatar">
+                                                    U
+                                                </span>
+                                            </div>
+                                            <h5 class="mb-1" id="profileFullName">User Name</h5>
+                                            <p class="text-muted mb-2" id="profileEmail">user@example.com</p>
+                                            <div class="mb-3">
+                                                <span class="badge bg-primary" id="profileRole">Role</span>
+                                                <span class="badge bg-success ms-1" id="profileStatus">Active</span>
+                                            </div>
+                                        </div>
+
+                                        <hr>
+
+                                        <div class="mt-4">
+                                            <h6 class="text-muted mb-3">Account Information</h6>
+                                            <div class="table-responsive">
+                                                <table class="table table-sm mb-0">
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="fw-medium" style="width: 40%;">Username:</td>
+                                                            <td id="profileUsername">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fw-medium">Employee ID:</td>
+                                                            <td id="profileEmployeeId">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fw-medium">Department:</td>
+                                                            <td id="profileDepartment">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fw-medium">Phone:</td>
+                                                            <td id="profilePhone">-</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="fw-medium">Member Since:</td>
+                                                            <td id="profileCreatedAt">-</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Activity Stats -->
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6 class="mb-3">Activity Statistics</h6>
+                                        <div class="text-center py-3">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <h4 class="mb-1" id="loginCount">0</h4>
+                                                    <p class="text-muted mb-0">Logins</p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <h4 class="mb-1" id="lastLoginDate">-</h4>
+                                                    <p class="text-muted mb-0">Last Login</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Edit Profile Form -->
+                            <div class="col-xl-8">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="bx bx-user align-middle me-2"></i>Edit Profile
+                                        </h5>
+                                        
+                                        <form id="profileForm" class="needs-validation" novalidate>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="fullName" required>
+                                                        <div class="invalid-feedback">Please provide your full name</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                                        <input type="email" class="form-control" id="email" required>
+                                                        <div class="invalid-feedback">Please provide a valid email</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="phoneNumber" class="form-label">Phone Number</label>
+                                                        <input type="tel" class="form-control" id="phoneNumber">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="department" class="form-label">Department</label>
+                                                        <input type="text" class="form-control" id="department">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="employeeId" class="form-label">Employee ID</label>
+                                                        <input type="text" class="form-control" id="employeeId">
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-4">
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="ri-save-line align-middle me-1"></i> Update Profile
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <!-- Change Password -->
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="bx bx-lock-alt align-middle me-2"></i>Change Password
+                                        </h5>
+                                        
+                                        <form id="passwordForm" class="needs-validation" novalidate>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="mb-3">
+                                                        <label for="currentPassword" class="form-label">Current Password <span class="text-danger">*</span></label>
+                                                        <input type="password" class="form-control" id="currentPassword" required>
+                                                        <div class="invalid-feedback">Please enter your current password</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="newPassword" class="form-label">New Password <span class="text-danger">*</span></label>
+                                                        <input type="password" class="form-control" id="newPassword" 
+                                                            minlength="8" required>
+                                                        <div class="invalid-feedback">Password must be at least 8 characters</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="mb-3">
+                                                        <label for="confirmPassword" class="form-label">Confirm New Password <span class="text-danger">*</span></label>
+                                                        <input type="password" class="form-control" id="confirmPassword" required>
+                                                        <div class="invalid-feedback">Passwords do not match</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-4">
+                                                <button type="submit" class="btn btn-warning">
+                                                    <i class="ri-lock-password-line align-middle me-1"></i> Change Password
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/my-profile.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

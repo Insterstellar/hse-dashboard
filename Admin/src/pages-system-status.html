@@ -1,0 +1,541 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "System Status & Maintenance"})
+
+        @@include("partials/head-css.html")
+
+        <style>
+            .status-indicator {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                display: inline-block;
+                margin-right: 8px;
+                animation: pulse 1.5s infinite;
+            }
+            .status-online {
+                background-color: #28a745;
+                box-shadow: 0 0 8px rgba(40, 167, 69, 0.5);
+                animation: none;
+            }
+            .status-offline {
+                background-color: #dc3545;
+                box-shadow: 0 0 8px rgba(220, 53, 69, 0.5);
+                animation: none;
+            }
+            .status-checking {
+                background-color: #ffc107;
+            }
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.5; }
+            }
+            .info-card {
+                border-left: 3px solid #556ee6;
+            }
+            .code-block {
+                background-color: #f8f9fa;
+                border: 1px solid #e9ecef;
+                border-radius: 4px;
+                padding: 15px;
+                font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+                font-size: 13px;
+                overflow-x: auto;
+            }
+        </style>
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "System Status"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">
+                                        <i class="bx bx-pulse align-middle me-2"></i>System Status & Maintenance
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">System Status</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Server Health Monitor -->
+                        <div class="row mt-3">
+                            <div class="col-xl-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center justify-content-between mb-4">
+                                            <h5 class="card-title mb-0">
+                                                <i class="bx bx-server align-middle me-2"></i>Backend Server Health
+                                            </h5>
+                                            <button type="button" class="btn btn-primary btn-sm" id="checkHealthBtn">
+                                                <i class="bx bx-refresh align-middle me-1"></i> Check Status
+                                            </button>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="border rounded p-3 text-center">
+                                                    <div class="mb-2">
+                                                        <span class="status-indicator status-checking" id="statusIndicator"></span>
+                                                        <span class="fw-medium" id="serverStatusText">Checking...</span>
+                                                    </div>
+                                                    <small class="text-muted">Connection Status</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="border rounded p-3 text-center">
+                                                    <div class="mb-2">
+                                                        <h5 class="mb-0" id="responseTime">-</h5>
+                                                    </div>
+                                                    <small class="text-muted">Response Time</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="border rounded p-3 text-center">
+                                                    <div class="mb-2">
+                                                        <h5 class="mb-0" id="lastCheckTime">Never</h5>
+                                                    </div>
+                                                    <small class="text-muted">Last Checked</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="border rounded p-3">
+                                                    <div class="mb-1">
+                                                        <small class="text-muted d-block">API Endpoint</small>
+                                                    </div>
+                                                    <code class="small" id="apiEndpoint">Loading...</code>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Maintenance Mode Control -->
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="card info-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="bx bx-wrench align-middle me-2"></i>Maintenance Mode Control
+                                        </h5>
+                                        
+                                        <div class="alert alert-info border-0">
+                                            <i class="bx bx-info-circle align-middle me-2"></i>
+                                            <strong>Note:</strong> Enabling maintenance mode will redirect all users to a maintenance page. Only administrators can access this control panel.
+                                        </div>
+
+                                        <div id="maintenanceModeStatus" class="mb-3"></div>
+
+                                        <div class="mb-3">
+                                            <label for="maintenanceMessage" class="form-label">Custom Maintenance Message</label>
+                                            <textarea 
+                                                class="form-control" 
+                                                id="maintenanceMessage" 
+                                                rows="3"
+                                                placeholder="Enter a message to display to users..."
+                                            >We're currently performing scheduled maintenance to improve your experience. Please check back in a few minutes.</textarea>
+                                            <small class="form-text text-muted">This message will be displayed on the maintenance page</small>
+                                        </div>
+
+                                        <div class="d-grid gap-2">
+                                            <button type="button" class="btn btn-warning" id="enableMaintenanceBtn">
+                                                <i class="bx bx-power-off align-middle me-1"></i> Enable Maintenance Mode
+                                            </button>
+                                            <button type="button" class="btn btn-success" id="disableMaintenanceBtn" style="display: none;">
+                                                <i class="bx bx-check-circle align-middle me-1"></i> Disable Maintenance Mode
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="bx bx-test-tube align-middle me-2"></i>Error Page Preview
+                                        </h5>
+
+                                        <p class="text-muted mb-3">Test different error page scenarios to see how they appear to users:</p>
+
+                                        <div class="list-group">
+                                            <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" onclick="testErrorPage('maintenance')">
+                                                <i class="bx bx-wrench fs-4 text-warning me-3"></i>
+                                                <div>
+                                                    <div class="fw-medium">Maintenance Page</div>
+                                                    <small class="text-muted">Scheduled system maintenance</small>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" onclick="testErrorPage('server')">
+                                                <i class="bx bx-server fs-4 text-danger me-3"></i>
+                                                <div>
+                                                    <div class="fw-medium">Server Error</div>
+                                                    <small class="text-muted">Backend server unavailable</small>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" onclick="testErrorPage('network')">
+                                                <i class="bx bx-wifi-off fs-4 text-danger me-3"></i>
+                                                <div>
+                                                    <div class="fw-medium">Network Error</div>
+                                                    <small class="text-muted">Connection failure</small>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" onclick="testErrorPage('timeout')">
+                                                <i class="bx bx-time fs-4 text-warning me-3"></i>
+                                                <div>
+                                                    <div class="fw-medium">Timeout Error</div>
+                                                    <small class="text-muted">Request took too long</small>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" onclick="testErrorPage('error')">
+                                                <i class="bx bx-error-circle fs-4 text-danger me-3"></i>
+                                                <div>
+                                                    <div class="fw-medium">Generic Error</div>
+                                                    <small class="text-muted">Unexpected system error</small>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Documentation & API -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title mb-4">
+                                            <i class="bx bx-code-alt align-middle me-2"></i>Developer Documentation
+                                        </h5>
+
+                                        <div class="accordion" id="documentationAccordion">
+                                            <!-- Automatic Error Detection -->
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingOne">
+                                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                        <i class="bx bx-shield-alt-2 align-middle me-2"></i>Automatic Error Detection
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#documentationAccordion">
+                                                    <div class="accordion-body">
+                                                        <p>The system automatically detects and handles the following scenarios:</p>
+                                                        <ul class="mb-3">
+                                                            <li><strong>Network Errors:</strong> Automatically triggered when the server cannot be reached</li>
+                                                            <li><strong>Timeout Errors:</strong> Triggered when API requests exceed the timeout limit</li>
+                                                            <li><strong>Server Errors:</strong> Handles 5xx status codes from the backend</li>
+                                                            <li><strong>Session Expiry:</strong> Redirects to login on 401 errors (except on auth pages)</li>
+                                                        </ul>
+                                                        <p class="mb-0"><span class="badge bg-info">Auto-Retry:</span> Error pages automatically check server health every 30 seconds and redirect users back when the system recovers.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Programmatic Control -->
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingTwo">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                        <i class="bx bx-code-block align-middle me-2"></i>Programmatic Control API
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#documentationAccordion">
+                                                    <div class="accordion-body">
+                                                        <p>Control error handling and maintenance mode programmatically:</p>
+                                                        
+                                                        <h6 class="mt-3">Enable Maintenance Mode</h6>
+                                                        <div class="code-block">HSEErrorHandler.enableMaintenanceMode('Your custom message here');</div>
+
+                                                        <h6 class="mt-3">Disable Maintenance Mode</h6>
+                                                        <div class="code-block">HSEErrorHandler.disableMaintenanceMode();</div>
+
+                                                        <h6 class="mt-3">Show Custom Error Page</h6>
+                                                        <div class="code-block">HSEErrorHandler.showErrorPage('type', 'message', autoRetry);<br><br>// Example:<br>HSEErrorHandler.showErrorPage('maintenance', 'System upgrade in progress', true);</div>
+
+                                                        <h6 class="mt-3">Check Server Health</h6>
+                                                        <div class="code-block">const isHealthy = await HSEErrorHandler.checkServerHealth();<br>if (isHealthy) {<br>&nbsp;&nbsp;console.log('Server is online');<br>}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Error Types -->
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header" id="headingThree">
+                                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                                        <i class="bx bx-error align-middle me-2"></i>Error Page Types
+                                                    </button>
+                                                </h2>
+                                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#documentationAccordion">
+                                                    <div class="accordion-body">
+                                                        <div class="table-responsive">
+                                                            <table class="table table-bordered table-sm">
+                                                                <thead class="table-light">
+                                                                    <tr>
+                                                                        <th>Type</th>
+                                                                        <th>Icon</th>
+                                                                        <th>Description</th>
+                                                                        <th>Use Case</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td><code>maintenance</code></td>
+                                                                        <td><i class="bx bx-wrench text-warning"></i></td>
+                                                                        <td>Scheduled maintenance</td>
+                                                                        <td>Planned system updates or maintenance windows</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td><code>server</code></td>
+                                                                        <td><i class="bx bx-server text-danger"></i></td>
+                                                                        <td>Server unavailable</td>
+                                                                        <td>Backend server is down or unreachable</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td><code>network</code></td>
+                                                                        <td><i class="bx bx-wifi-off text-danger"></i></td>
+                                                                        <td>Network connection issues</td>
+                                                                        <td>User's internet connection problems</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td><code>timeout</code></td>
+                                                                        <td><i class="bx bx-time text-warning"></i></td>
+                                                                        <td>Request timeout</td>
+                                                                        <td>Server took too long to respond</td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td><code>error</code></td>
+                                                                        <td><i class="bx bx-error-circle text-danger"></i></td>
+                                                                        <td>Generic system error</td>
+                                                                        <td>Unexpected errors or exceptions</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+
+            </div>
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/app.js"></script>
+
+        <script>
+            let maintenanceModeActive = false;
+
+            // Check maintenance mode status on load
+            function checkMaintenanceStatus() {
+                maintenanceModeActive = localStorage.getItem('maintenanceMode') === 'true';
+                updateMaintenanceUI();
+            }
+
+            // Update UI based on maintenance status
+            function updateMaintenanceUI() {
+                const enableBtn = document.getElementById('enableMaintenanceBtn');
+                const disableBtn = document.getElementById('disableMaintenanceBtn');
+                const statusDiv = document.getElementById('maintenanceModeStatus');
+
+                if (maintenanceModeActive) {
+                    enableBtn.style.display = 'none';
+                    disableBtn.style.display = 'block';
+                    statusDiv.innerHTML = '<div class="alert alert-warning border-0"><i class="bx bx-info-circle align-middle me-2"></i><strong>Maintenance Mode Active</strong><br><small>New user sessions will be redirected to the maintenance page.</small></div>';
+                } else {
+                    enableBtn.style.display = 'block';
+                    disableBtn.style.display = 'none';
+                    statusDiv.innerHTML = '<div class="alert alert-success border-0"><i class="bx bx-check-circle align-middle me-2"></i><strong>System Operating Normally</strong><br><small>All users have full access to the system.</small></div>';
+                }
+            }
+
+            // Enable maintenance mode
+            document.getElementById('enableMaintenanceBtn')?.addEventListener('click', async function() {
+                const message = document.getElementById('maintenanceMessage').value.trim();
+                
+                const result = await Swal.fire({
+                    title: 'Enable Maintenance Mode?',
+                    html: '<p class="mb-0">This will redirect all users to a maintenance page. Continue?</p>',
+                    icon: 'warning',
+                    iconColor: '#ffc107',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ffc107',
+                    cancelButtonColor: '#74788d',
+                    confirmButtonText: '<i class="bx bx-check align-middle me-1"></i> Enable',
+                    cancelButtonText: '<i class="bx bx-x align-middle me-1"></i> Cancel',
+                    customClass: {
+                        confirmButton: 'btn btn-warning px-4',
+                        cancelButton: 'btn btn-secondary px-4'
+                    },
+                    reverseButtons: true
+                });
+
+                if (result.isConfirmed) {
+                    HSEErrorHandler.enableMaintenanceMode(message);
+                    maintenanceModeActive = true;
+                    updateMaintenanceUI();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Maintenance Mode Enabled',
+                        text: 'New sessions will now be redirected to the maintenance page.',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+
+            // Disable maintenance mode
+            document.getElementById('disableMaintenanceBtn')?.addEventListener('click', async function() {
+                const result = await Swal.fire({
+                    title: 'Disable Maintenance Mode?',
+                    html: '<p class="mb-0">Users will be able to access the system normally.</p>',
+                    icon: 'question',
+                    iconColor: '#556ee6',
+                    showCancelButton: true,
+                    confirmButtonColor: '#28a745',
+                    cancelButtonColor: '#74788d',
+                    confirmButtonText: '<i class="bx bx-check align-middle me-1"></i> Disable',
+                    cancelButtonText: '<i class="bx bx-x align-middle me-1"></i> Cancel',
+                    customClass: {
+                        confirmButton: 'btn btn-success px-4',
+                        cancelButton: 'btn btn-secondary px-4'
+                    },
+                    reverseButtons: true
+                });
+
+                if (result.isConfirmed) {
+                    HSEErrorHandler.disableMaintenanceMode();
+                    maintenanceModeActive = false;
+                    updateMaintenanceUI();
+
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Maintenance Mode Disabled',
+                        text: 'System is back to normal operation.',
+                        timer: 2000,
+                        showConfirmButton: false
+                    });
+                }
+            });
+
+            // Check server health
+            document.getElementById('checkHealthBtn')?.addEventListener('click', async function() {
+                const btn = this;
+                const indicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('serverStatusText');
+                const lastCheckTime = document.getElementById('lastCheckTime');
+                const responseTimeEl = document.getElementById('responseTime');
+
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Checking...';
+                indicator.className = 'status-indicator status-checking';
+                statusText.textContent = 'Checking...';
+
+                const startTime = Date.now();
+
+                try {
+                    const isHealthy = await HSEErrorHandler.checkServerHealth();
+                    const responseTime = Date.now() - startTime;
+
+                    if (isHealthy) {
+                        indicator.className = 'status-indicator status-online';
+                        statusText.innerHTML = '<span class="text-success">Online</span>';
+                        responseTimeEl.textContent = responseTime + 'ms';
+                        
+                        Swal.fire({
+                            toast: true,
+                            position: 'top-end',
+                            icon: 'success',
+                            title: 'Server is online',
+                            showConfirmButton: false,
+                            timer: 3000,
+                            timerProgressBar: true
+                        });
+                    } else {
+                        throw new Error('Server unhealthy');
+                    }
+                } catch (error) {
+                    indicator.className = 'status-indicator status-offline';
+                    statusText.innerHTML = '<span class="text-danger">Offline</span>';
+                    responseTimeEl.textContent = 'N/A';
+                    
+                    Swal.fire({
+                        toast: true,
+                        position: 'top-end',
+                        icon: 'error',
+                        title: 'Server is offline',
+                        showConfirmButton: false,
+                        timer: 3000,
+                        timerProgressBar: true
+                    });
+                }
+
+                const now = new Date();
+                lastCheckTime.textContent = now.toLocaleTimeString();
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bx bx-refresh align-middle me-1"></i> Check Status';
+            });
+
+            // Test error pages
+            window.testErrorPage = function(type) {
+                const messages = {
+                    maintenance: 'System maintenance in progress. This is a test.',
+                    server: 'Backend server is unavailable. This is a test.',
+                    network: 'Network connection error. This is a test.',
+                    timeout: 'Request timeout. This is a test.',
+                    error: 'An unexpected error occurred. This is a test.'
+                };
+
+                HSEErrorHandler.showErrorPage(type, messages[type], false);
+            };
+
+            // Initialize
+            document.addEventListener('DOMContentLoaded', function() {
+                // Set API endpoint
+                document.getElementById('apiEndpoint').textContent = HSE_CONFIG.API_BASE_URL;
+                
+                // Check maintenance status
+                checkMaintenanceStatus();
+                
+                // Initial health check after a short delay
+                setTimeout(function() {
+                    document.getElementById('checkHealthBtn')?.click();
+                }, 500);
+            });
+        </script>
+
+    </body>
+</html>

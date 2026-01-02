@@ -1,0 +1,254 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Environmental Data Details"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Environmental Data Details"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Environmental Data Details</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="environmental-data.html">Environmental Data</a></li>
+                                            <li class="breadcrumb-item active" id="breadcrumbId">Details</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading record...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div id="content" style="display: none;">
+
+                            <!-- Action Buttons -->
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        <button type="button" class="btn btn-primary role-admin role-ehs-officer" id="editBtn">
+                                            <i class="ri-edit-line align-middle me-1"></i> Edit
+                                        </button>
+                                        <button type="button" class="btn btn-danger role-admin" id="deleteBtn">
+                                            <i class="ri-delete-bin-line align-middle me-1"></i> Delete
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="window.location.href='environmental-data.html'">
+                                            <i class="ri-arrow-left-line align-middle me-1"></i> Back
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <!-- Record Information -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Record Information</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Record ID</p>
+                                                    <h5 id="recordId">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Type</p>
+                                                    <div id="type"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Parameter</p>
+                                                    <h5 id="parameter">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Compliance Status</p>
+                                                    <div id="compliance"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Description</p>
+                                                <p id="description">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Measurement Data -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Measurement Data</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Measured Value</p>
+                                                    <h5 id="value" class="text-primary">-</h5>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Unit</p>
+                                                    <h5 id="unit">-</h5>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Recording Method</p>
+                                                    <h5 id="recordingMethod">-</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Threshold Value</p>
+                                                    <h5 id="thresholdValue">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Threshold Unit</p>
+                                                    <h5 id="thresholdUnit">-</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3" id="remarksSection" style="display: none;">
+                                                <p class="text-muted mb-1">Remarks</p>
+                                                <p id="remarks" class="text-muted">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Location -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Location</h4>
+                                            
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Latitude</p>
+                                                    <h5 id="latitude">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Longitude</p>
+                                                    <h5 id="longitude">-</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sidebar -->
+                                <div class="col-lg-4">
+                                    <!-- Recorded By -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Recorded By</h4>
+                                            <div>
+                                                <p class="text-muted mb-1">Name</p>
+                                                <p id="recordedByName" class="text-muted">Not assigned</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dates -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Important Dates</h4>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Recorded Date</p>
+                                                <p id="recordedDate">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Next Measurement</p>
+                                                <p id="nextMeasurementDate">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Timeline -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Timeline</h4>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Created</p>
+                                                <p id="createdAt">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Last Updated</p>
+                                                <p id="updatedAt">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="errorState" style="display: none;">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body text-center py-5">
+                                            <i class="ri-error-warning-line font-size-48 text-danger d-block mb-3"></i>
+                                            <h5 class="text-danger">Failed to Load</h5>
+                                            <p class="text-muted" id="errorMessage">An error occurred.</p>
+                                            <button type="button" class="btn btn-primary mt-3" onclick="window.location.href='environmental-data.html'">
+                                                Back to List
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/environmental-data-detail.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

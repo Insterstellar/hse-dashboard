@@ -1,0 +1,262 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Risk Assessment Details"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Risk Assessment Details"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Risk Assessment Details</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="risk-assessments.html">Risk Assessments</a></li>
+                                            <li class="breadcrumb-item active" id="breadcrumbId">Details</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading risk assessment...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div id="content" style="display: none;">
+
+                            <!-- Action Buttons -->
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        <button type="button" class="btn btn-success role-admin" id="approveBtn" style="display: none;">
+                                            <i class="ri-check-line align-middle me-1"></i> Approve
+                                        </button>
+                                        <button type="button" class="btn btn-primary" id="editBtn">
+                                            <i class="ri-edit-line align-middle me-1"></i> Edit
+                                        </button>
+                                        <button type="button" class="btn btn-danger" id="deleteBtn">
+                                            <i class="ri-delete-bin-line align-middle me-1"></i> Delete
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="window.location.href='risk-assessments.html'">
+                                            <i class="ri-arrow-left-line align-middle me-1"></i> Back
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <!-- Basic Information -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Assessment Information</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Assessment ID</p>
+                                                    <h5 id="assessmentId">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Status</p>
+                                                    <div id="status"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Category</p>
+                                                    <div id="category"></div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Risk Level</p>
+                                                    <div id="riskLevel"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Title</p>
+                                                <h5 id="title">-</h5>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Description</p>
+                                                <p id="description">-</p>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Hazard Description</p>
+                                                <p id="hazardDescription" class="text-muted">Not specified</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Risk Matrix -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Risk Matrix</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Likelihood</p>
+                                                    <h5 id="likelihood">-</h5>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Severity</p>
+                                                    <h5 id="severity">-</h5>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Risk Score</p>
+                                                    <h5 id="riskScore">-</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Existing Controls</p>
+                                                <p id="existingControls" class="text-muted">None specified</p>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Recommended Controls</p>
+                                                <p id="recommendedControls" class="text-muted">None specified</p>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Residual Likelihood</p>
+                                                    <h5 id="residualLikelihood">-</h5>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Residual Severity</p>
+                                                    <h5 id="residualSeverity">-</h5>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <p class="text-muted mb-1">Residual Risk</p>
+                                                    <h5 id="residualRiskScore">-</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sidebar -->
+                                <div class="col-lg-4">
+                                    <!-- Assessor -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Assessor</h4>
+                                            <div>
+                                                <p class="text-muted mb-1">Assessed By</p>
+                                                <p id="assessorName" class="text-muted">Not assigned</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dates -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Important Dates</h4>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Assessment Date</p>
+                                                <p id="assessmentDate">-</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Review Date</p>
+                                                <p id="reviewDate">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Next Review</p>
+                                                <p id="nextReviewDate">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Timeline -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Timeline</h4>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Created</p>
+                                                <p id="createdAt">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Last Updated</p>
+                                                <p id="updatedAt">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="errorState" style="display: none;">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body text-center py-5">
+                                            <i class="ri-error-warning-line font-size-48 text-danger d-block mb-3"></i>
+                                            <h5 class="text-danger">Failed to Load</h5>
+                                            <p class="text-muted" id="errorMessage">An error occurred.</p>
+                                            <button type="button" class="btn btn-primary mt-3" onclick="window.location.href='risk-assessments.html'">
+                                                Back to List
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/risk-assessment-detail.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

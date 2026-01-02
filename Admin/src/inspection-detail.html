@@ -1,0 +1,259 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Inspection Details"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Inspection Details"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Inspection Details</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="inspections.html">Inspections</a></li>
+                                            <li class="breadcrumb-item active" id="breadcrumbInspectionId">Details</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading inspection details...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inspection Details Content -->
+                        <div id="inspectionContent" style="display: none;">
+
+                            <!-- Action Buttons -->
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <div class="d-flex gap-2 justify-content-end">
+                                        <button type="button" class="btn btn-primary" id="editBtn">
+                                            <i class="ri-edit-line align-middle me-1"></i> Edit
+                                        </button>
+                                        <button type="button" class="btn btn-danger" id="deleteBtn">
+                                            <i class="ri-delete-bin-line align-middle me-1"></i> Delete
+                                        </button>
+                                        <button type="button" class="btn btn-secondary" onclick="window.location.href='inspections.html'">
+                                            <i class="ri-arrow-left-line align-middle me-1"></i> Back to List
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Basic Information -->
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Basic Information</h4>
+                                            
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Inspection ID</p>
+                                                    <h5 id="inspectionId">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Status</p>
+                                                    <div id="inspectionStatus"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Type</p>
+                                                    <div id="inspectionType"></div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Result</p>
+                                                    <div id="inspectionResult"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Title</p>
+                                                <h5 id="inspectionTitle">-</h5>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Description</p>
+                                                <p id="inspectionDescription">-</p>
+                                            </div>
+
+                                            <div class="row mb-3">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Location</p>
+                                                    <p id="inspectionLocation">-</p>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Area</p>
+                                                    <p id="inspectionArea">-</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Findings & Observations -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Findings & Observations</h4>
+                                            
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Findings</p>
+                                                <p id="inspectionFindings" class="text-muted">No findings recorded</p>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Observations</p>
+                                                <p id="inspectionObservations" class="text-muted">No observations recorded</p>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Recommendations</p>
+                                                <p id="inspectionRecommendations" class="text-muted">No recommendations</p>
+                                            </div>
+
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Score</p>
+                                                    <h5 id="inspectionScore">-</h5>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <p class="text-muted mb-1">Passed Checks</p>
+                                                    <h5 id="passedChecks">-</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sidebar Information -->
+                                <div class="col-lg-4">
+                                    <!-- Inspector Information -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Inspector</h4>
+                                            <div>
+                                                <p class="text-muted mb-1">Assigned To</p>
+                                                <p id="inspectorName" class="text-muted">Not assigned</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Schedule -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Schedule</h4>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Scheduled Date</p>
+                                                <p id="scheduledDate">-</p>
+                                            </div>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Completed Date</p>
+                                                <p id="completedDate">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Duration</p>
+                                                <p id="duration">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Timeline -->
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h4 class="card-title mb-4">Timeline</h4>
+                                            <div class="mb-3">
+                                                <p class="text-muted mb-1">Created</p>
+                                                <p id="createdAt">-</p>
+                                            </div>
+                                            <div>
+                                                <p class="text-muted mb-1">Last Updated</p>
+                                                <p id="updatedAt">-</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="errorState" style="display: none;">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-body text-center py-5">
+                                            <i class="ri-error-warning-line font-size-48 text-danger d-block mb-3"></i>
+                                            <h5 class="text-danger">Failed to Load Inspection</h5>
+                                            <p class="text-muted" id="errorMessage">An error occurred while loading the inspection details.</p>
+                                            <button type="button" class="btn btn-primary mt-3" onclick="window.location.href='inspections.html'">
+                                                Back to Inspections List
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- HSE Core Scripts -->
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+
+        <!-- Page Script -->
+        <script src="assets/js/pages/inspection-detail.init.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

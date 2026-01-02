@@ -1,0 +1,259 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Inspections"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Inspections"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Safety Inspections</h4>
+                                    <div class="page-title-right">
+                                        <button type="button" class="btn btn-primary" onclick="window.location.href='inspection-create.html'">
+                                            <i class="bx bx-plus-circle align-middle me-1"></i> Schedule Inspection
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics Cards -->
+                        <div class="row mt-3">
+                            <div class="col-xl-3 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex text-muted">
+                                            <div class="flex-shrink-0 me-3 align-self-center">
+                                                <div class="avatar-sm">
+                                                    <div class="avatar-title bg-info rounded-circle text-white font-size-20">
+                                                        <i class="bx bx-list-ul"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1 overflow-hidden">
+                                                <p class="mb-1">Total Inspections</p>
+                                                <h5 class="mb-3" id="totalInspections">0</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex text-muted">
+                                            <div class="flex-shrink-0 me-3 align-self-center">
+                                                <div class="avatar-sm">
+                                                    <div class="avatar-title bg-warning rounded-circle text-white font-size-20">
+                                                        <i class="bx bx-calendar-event"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1 overflow-hidden">
+                                                <p class="mb-1">Scheduled</p>
+                                                <h5 class="mb-3" id="scheduledInspections">0</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex text-muted">
+                                            <div class="flex-shrink-0 me-3 align-self-center">
+                                                <div class="avatar-sm">
+                                                    <div class="avatar-title bg-primary rounded-circle text-white font-size-20">
+                                                        <i class="bx bx-loader-alt"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1 overflow-hidden">
+                                                <p class="mb-1">In Progress</p>
+                                                <h5 class="mb-3" id="inProgressInspections">0</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-sm-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex text-muted">
+                                            <div class="flex-shrink-0 me-3 align-self-center">
+                                                <div class="avatar-sm">
+                                                    <div class="avatar-title bg-success rounded-circle text-white font-size-20">
+                                                        <i class="bx bx-check-circle"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1 overflow-hidden">
+                                                <p class="mb-1">Completed</p>
+                                                <h5 class="mb-3" id="completedInspections">0</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter Panel -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row g-3">
+                                            <div class="col-xxl-3 col-md-6">
+                                                <label class="form-label">Search</label>
+                                                <input type="text" class="form-control" id="searchInput" placeholder="Search inspections...">
+                                            </div>
+                                            <div class="col-xxl-2 col-md-6">
+                                                <label class="form-label">Status</label>
+                                                <select class="form-select" id="filterStatus">
+                                                    <option value="">All Status</option>
+                                                    <option value="SCHEDULED">Scheduled</option>
+                                                    <option value="IN_PROGRESS">In Progress</option>
+                                                    <option value="COMPLETED">Completed</option>
+                                                    <option value="CANCELLED">Cancelled</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-xxl-2 col-md-6">
+                                                <label class="form-label">Type</label>
+                                                <select class="form-select" id="filterType">
+                                                    <option value="">All Types</option>
+                                                    <option value="ROUTINE">Routine</option>
+                                                    <option value="ANNUAL">Annual</option>
+                                                    <option value="SPECIAL">Special</option>
+                                                    <option value="AUDIT">Audit</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-xxl-2 col-md-6">
+                                                <label class="form-label">Result</label>
+                                                <select class="form-select" id="filterResult">
+                                                    <option value="">All Results</option>
+                                                    <option value="PASS">Pass</option>
+                                                    <option value="FAIL">Fail</option>
+                                                    <option value="CONDITIONAL">Conditional</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-xxl-3 col-md-12">
+                                                <label class="form-label">&nbsp;</label>
+                                                <div class="d-flex gap-2">
+                                                    <button type="button" class="btn btn-primary w-100" id="applyFilters">
+                                                        <i class="bx bx-filter-alt align-middle me-1"></i> Apply Filters
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary" id="resetFilters">
+                                                        <i class="bx bx-refresh align-middle"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inspections Table -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-striped table-hover align-middle mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox" id="checkAll">
+                                                            </div>
+                                                        </th>
+                                                        <th>ID</th>
+                                                        <th>Title</th>
+                                                        <th>Type</th>
+                                                        <th>Status</th>
+                                                        <th>Result</th>
+                                                        <th>Inspector</th>
+                                                        <th>Scheduled Date</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="inspectionsTableBody">
+                                                    <tr>
+                                                        <td colspan="9" class="text-center py-5">
+                                                            <div class="spinner-border text-primary" role="status">
+                                                                <span class="visually-hidden">Loading...</span>
+                                                            </div>
+                                                            <p class="mt-2 text-muted">Loading inspections...</p>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <!-- Pagination -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12 col-md-5">
+                                                <div class="dataTables_info">
+                                                    Showing <span id="showingStart">0</span> to <span id="showingEnd">0</span> of <span id="totalRecords">0</span> entries
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-7">
+                                                <div class="dataTables_paginate">
+                                                    <div id="paginationContainer"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- HSE Core Scripts -->
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+
+        <!-- Page Script -->
+        <script src="assets/js/pages/inspections.init.js"></script>
+
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

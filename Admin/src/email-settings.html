@@ -1,0 +1,162 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Email Settings"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Email Settings"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">
+                                        <i class="bx bx-envelope align-middle me-2"></i>Email Configuration
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="settings.html">Settings</a></li>
+                                            <li class="breadcrumb-item active">Email Settings</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <!-- Email Settings Container -->
+                                <div id="emailSettingsContainer">
+                                    <!-- Content will be loaded here by JavaScript -->
+                                    <div class="text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2">Loading email configuration...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- Edit Email Modal (Admin Only) -->
+        <div class="modal fade" id="editEmailModal" tabindex="-1" aria-labelledby="editEmailModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editEmailModalLabel">Edit Email Configuration</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="emailSettingsForm">
+                            <!-- SMTP Host -->
+                            <div class="mb-3">
+                                <label class="form-label">SMTP Host *</label>
+                                <input type="text" class="form-control" id="smtp_host" 
+                                       placeholder="smtp.gmail.com" required>
+                                <small class="text-muted">Example: smtp.gmail.com, smtp.office365.com</small>
+                            </div>
+                            
+                            <!-- SMTP Port -->
+                            <div class="mb-3">
+                                <label class="form-label">SMTP Port *</label>
+                                <input type="number" class="form-control" id="smtp_port" 
+                                       value="587" required>
+                                <small class="text-muted">Common: 587 (TLS), 465 (SSL)</small>
+                            </div>
+                            
+                            <!-- Username -->
+                            <div class="mb-3">
+                                <label class="form-label">Username/Email *</label>
+                                <input type="email" class="form-control" id="smtp_username" 
+                                       placeholder="your-email@gmail.com" required>
+                            </div>
+                            
+                            <!-- Password -->
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" class="form-control" id="smtp_password"
+                                       placeholder="Leave blank to keep current">
+                                <small class="text-muted">For Gmail: Use App Password (not regular password)</small>
+                            </div>
+                            
+                            <!-- Encryption -->
+                            <div class="mb-3">
+                                <label class="form-label">Encryption *</label>
+                                <select class="form-control" id="smtp_encryption" required>
+                                    <option value="TLS" selected>TLS (Recommended)</option>
+                                    <option value="SSL">SSL</option>
+                                </select>
+                            </div>
+                            
+                            <!-- From Email -->
+                            <div class="mb-3">
+                                <label class="form-label">From Email *</label>
+                                <input type="email" class="form-control" id="from_email" 
+                                       value="noreply@hseapp.com" required>
+                                <small class="text-muted">Sender address shown in emails</small>
+                            </div>
+                            
+                            <!-- Admin Email -->
+                            <div class="mb-3">
+                                <label class="form-label">Admin Email *</label>
+                                <input type="email" class="form-control" id="admin_email" 
+                                       value="admin@hseapp.com" required>
+                                <small class="text-muted">Receives critical alerts</small>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-info" onclick="testEmailConnection()">
+                            <i class="bx bx-test-tube"></i> Test Connection
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="saveEmailSettings()">
+                            <i class="bx bx-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App js -->
+        <script src="assets/js/app.js"></script>
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/email-settings.init.js"></script>
+
+    </body>
+</html>

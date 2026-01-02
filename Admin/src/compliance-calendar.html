@@ -1,0 +1,367 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Compliance Calendar"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Compliance Calendar"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">
+                                        <i class="bx bx-calendar-check align-middle me-2"></i>Compliance Calendar
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">Compliance Calendar</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <!-- Compliance Summary Cards -->
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0 me-3">
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title bg-primary bg-gradient rounded-circle">
+                                                        <i class="bx bx-list-ul font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted mb-1">Total Requirements</p>
+                                                <h4 class="mb-0" id="totalReqs">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0 me-3">
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title bg-warning bg-gradient rounded-circle">
+                                                        <i class="bx bx-time font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted mb-1">Pending</p>
+                                                <h4 class="mb-0" id="pendingReqs">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0 me-3">
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title bg-danger bg-gradient rounded-circle">
+                                                        <i class="bx bx-error-circle font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted mb-1">Overdue</p>
+                                                <h4 class="mb-0" id="overdueReqs">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="flex-shrink-0 me-3">
+                                                <div class="avatar-sm">
+                                                    <span class="avatar-title bg-info bg-gradient rounded-circle">
+                                                        <i class="bx bx-calendar-event font-size-24"></i>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="flex-grow-1">
+                                                <p class="text-muted mb-1">Due Soon</p>
+                                                <h4 class="mb-0" id="dueSoonReqs">0</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h4 class="card-title">Compliance Requirements Calendar</h4>
+                                            <button class="btn btn-primary" onclick="openAddRequirementModal()">
+                                                <i class="bx bx-plus"></i> Add Requirement
+                                            </button>
+                                        </div>
+                                        
+                                        <div id="complianceCalendar"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- My Assigned Requirements -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h4 class="card-title mb-4">My Assigned Requirements</h4>
+                                        <div id="myRequirementsList">
+                                            <div class="text-center py-5">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- container-fluid -->
+                </div>
+                <!-- End Page-content -->
+
+                @@include("partials/footer.html")
+            </div>
+            <!-- end main content-->
+
+        </div>
+        <!-- END layout-wrapper -->
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <!-- Add Requirement Modal -->
+        <div class="modal fade" id="addRequirementModal" tabindex="-1" aria-labelledby="addRequirementModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addRequirementModalLabel">Add Compliance Requirement</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="requirementForm">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Title *</label>
+                                        <input type="text" class="form-control" id="req_title" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control" id="req_description" rows="3"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Type *</label>
+                                        <select class="form-select" id="req_type" required>
+                                            <option value="">Select Type</option>
+                                            <option value="INSPECTION">Inspection</option>
+                                            <option value="CERTIFICATION">Certification</option>
+                                            <option value="TRAINING">Training</option>
+                                            <option value="AUDIT">Audit</option>
+                                            <option value="REPORTING">Reporting</option>
+                                            <option value="PERMIT_RENEWAL">Permit Renewal</option>
+                                            <option value="EQUIPMENT_CHECK">Equipment Check</option>
+                                            <option value="OTHER">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Frequency *</label>
+                                        <select class="form-select" id="req_frequency" required>
+                                            <option value="">Select Frequency</option>
+                                            <option value="ONE_TIME">One Time</option>
+                                            <option value="DAILY">Daily</option>
+                                            <option value="WEEKLY">Weekly</option>
+                                            <option value="MONTHLY">Monthly</option>
+                                            <option value="QUARTERLY">Quarterly</option>
+                                            <option value="SEMI_ANNUALLY">Semi-Annually</option>
+                                            <option value="ANNUALLY">Annually</option>
+                                            <option value="BIENNIAL">Biennial</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Due Date *</label>
+                                        <input type="date" class="form-control" id="req_dueDate" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Priority *</label>
+                                        <select class="form-select" id="req_priority" required>
+                                            <option value="">Select Priority</option>
+                                            <option value="LOW">Low</option>
+                                            <option value="MEDIUM">Medium</option>
+                                            <option value="HIGH">High</option>
+                                            <option value="CRITICAL">Critical</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Regulatory Body</label>
+                                        <input type="text" class="form-control" id="req_regulatoryBody" placeholder="e.g., OSHA, EPA">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Reference Number</label>
+                                        <input type="text" class="form-control" id="req_referenceNumber" placeholder="e.g., OSHA-1910.157">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Assign To *</label>
+                                        <select class="form-select" id="req_assignedTo" required>
+                                            <option value="">Select User</option>
+                                            <!-- Will be populated dynamically -->
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Department</label>
+                                        <input type="text" class="form-control" id="req_department" placeholder="e.g., Safety">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="mb-3">
+                                        <label class="form-label">Reminder Days Before Due Date</label>
+                                        <input type="number" class="form-control" id="req_reminderDaysBefore" value="7">
+                                        <small class="text-muted">Number of days before due date to send reminder</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="saveRequirement()">
+                            <i class="bx bx-save"></i> Save Requirement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Requirement Modal -->
+        <div class="modal fade" id="viewRequirementModal" tabindex="-1" aria-labelledby="viewRequirementModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="viewRequirementModalLabel">Requirement Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" id="requirementDetailsContent">
+                        <!-- Content loaded dynamically -->
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complete Requirement Modal -->
+        <div class="modal fade" id="completeRequirementModal" tabindex="-1" aria-labelledby="completeRequirementModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="completeRequirementModalLabel">Complete Requirement</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="completeRequirementForm">
+                            <input type="hidden" id="complete_req_id">
+                            <div class="mb-3">
+                                <label class="form-label">Completion Notes *</label>
+                                <textarea class="form-control" id="completion_notes" rows="4" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Evidence URL</label>
+                                <input type="text" class="form-control" id="evidence_url" placeholder="https://...">
+                                <small class="text-muted">Optional: Link to supporting documentation</small>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-success" onclick="submitCompletion()">
+                            <i class="bx bx-check"></i> Mark Complete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FullCalendar -->
+        <script src="assets/libs/fullcalendar/index.global.min.js"></script>
+
+        <!-- App js -->
+        <script src="assets/js/app.js"></script>
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/compliance.init.js"></script>
+
+    </body>
+</html>

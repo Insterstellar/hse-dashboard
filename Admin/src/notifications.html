@@ -1,0 +1,137 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Notifications"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Notifications"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">
+                                        <i class="bx bx-bell align-middle me-2"></i>Notifications
+                                    </h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item active">Notifications</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Filter and Actions -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-3">
+                                                <label class="form-label fw-semibold">
+                                                    <i class="bx bx-filter-alt align-middle me-1"></i>Filter by Type
+                                                </label>
+                                                <select class="form-select" id="typeFilter" onchange="applyFilters()">
+                                                    <option value="">All Types</option>
+                                                    <option value="INCIDENT">📋 Incident</option>
+                                                    <option value="CAPA">✅ CAPA</option>
+                                                    <option value="INSPECTION">📝 Inspection</option>
+                                                    <option value="RISK_ASSESSMENT">⚠️ Risk Assessment</option>
+                                                    <option value="ENVIRONMENTAL">🌱 Environmental</option>
+                                                    <option value="REMINDER">⏰ Reminder</option>
+                                                    <option value="SYSTEM">⚙️ System</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <label class="form-label fw-semibold">
+                                                    <i class="bx bx-show align-middle me-1"></i>Filter by Status
+                                                </label>
+                                                <select class="form-select" id="statusFilter" onchange="applyFilters()">
+                                                    <option value="">All Status</option>
+                                                    <option value="unread">🔔 Unread</option>
+                                                    <option value="read">✓ Read</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 text-end">
+                                                <button type="button" class="btn btn-primary" onclick="markAllAsRead()">
+                                                    <i class="bx bx-check-double align-middle me-1"></i> Mark All as Read
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" onclick="loadNotifications()">
+                                                    <i class="bx bx-refresh align-middle me-1"></i> Refresh
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications List -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div id="notificationsContainer">
+                                            <div class="text-center py-5">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Pagination -->
+                                        <div class="row mt-3">
+                                            <div class="col-sm-12 col-md-5">
+                                                <div class="dataTables_info" id="notificationsInfo">Showing 0 to 0 of 0 notifications</div>
+                                            </div>
+                                            <div class="col-sm-12 col-md-7">
+                                                <div class="dataTables_paginate">
+                                                    <ul class="pagination pagination-rounded justify-content-end" id="pagination"></ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/notifications.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>

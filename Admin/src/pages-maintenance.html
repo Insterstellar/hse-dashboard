@@ -1,0 +1,266 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Maintenance"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+    <div class="authentication-bg min-vh-100">
+        <div class="bg-overlay bg-light"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="d-flex flex-column min-vh-100">
+                        <div class="my-auto py-5">
+                            <div class="text-center mb-4 pb-1">
+                                <a href="index.html" class="d-block auth-logo">
+                                    <img src="assets/images/ecologo.png" alt="" height="36" class="auth-logo-dark">
+                                    <img src="assets/images/logo-light.png" alt="" height="36" class="auth-logo-light">
+                                </a>
+                            </div>
+                            <div class="row align-items-center justify-content-center"><!-- end col -->
+                                <div class="col-md-5">
+                                    <div class="mt-4">
+                                        <img src="assets/images/maintenance.png" class="img-fluid" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- end row -->
+
+                            
+                            <div class="text-center text-muted my-5">
+                                <h4 id="maintenanceTitle">System Maintenance</h4>
+                                <p id="maintenanceMessage">We're currently performing scheduled maintenance to improve your experience. Please check back in a few minutes.</p>
+                                
+                                <div class="mt-4">
+                                    <button type="button" class="btn btn-primary" id="checkStatusBtn">
+                                        <i class="bx bx-refresh align-middle me-1"></i> Check Status
+                                    </button>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <small class="text-muted" id="countdown"></small>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <div class="mb-3">
+                                                <i class="bx bx-server display-4 text-primary"></i>
+                                            </div>
+                                            <h5 class="font-size-16 text-uppercase">Server Status</h5>
+                                            <p class="text-muted mb-0" id="serverStatus">
+                                                <span class="badge bg-warning">Checking...</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <div class="mb-3">
+                                                <i class="bx bx-time-five display-4 text-primary"></i>
+                                            </div>
+                                            <h5 class="font-size-16 text-uppercase">Expected Duration</h5>
+                                            <p class="text-muted mb-0">
+                                                We'll be back shortly. The system will automatically reconnect when ready.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body text-center">
+                                            <div class="mb-3">
+                                                <i class="bx bx-support display-4 text-primary"></i>
+                                            </div>
+                                            <h5 class="font-size-16 text-uppercase">Need Support?</h5>
+                                            <p class="text-muted mb-0">
+                                                For urgent issues, contact your system administrator or IT support team.
+                                            </p>
+                                        </div>
+                                    </div>
+    @@include("partials/vendor-scripts.html")
+
+    <script>
+        let autoRetryInterval = null;
+        let countdownInterval = null;
+        let secondsUntilRetry = 30;
+
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorType = urlParams.get('type') || 'maintenance';
+        const customMessage = urlParams.get('message');
+        const autoRetry = urlParams.get('autoRetry') !== 'false';
+
+        // Update page content based on error type
+        function updatePageContent() {
+            const title = document.getElementById('maintenanceTitle');
+            const message = document.getElementById('maintenanceMessage');
+
+            if (customMessage) {
+                message.textContent = decodeURIComponent(customMessage);
+            }
+
+            switch(errorType) {
+                case 'server':
+                    title.textContent = 'Server Unavailable';
+                    if (!customMessage) {
+                        message.textContent = 'The server is currently unavailable. This could be due to maintenance or a temporary issue. Please try again later.';
+                    }
+                    break;
+                case 'network':
+                    title.textContent = 'Connection Error';
+                    if (!customMessage) {
+                        message.textContent = 'Unable to establish a connection. Please check your internet connection and try again.';
+                    }
+                    break;
+                case 'timeout':
+                    title.textContent = 'Request Timeout';
+                    if (!customMessage) {
+                        message.textContent = 'The server is taking longer than expected to respond. Please try again.';
+                    }
+                    break;
+                case 'error':
+                    title.textContent = 'System Error';
+                    if (!customMessage) {
+                        message.textContent = 'An unexpected error occurred. Our team has been notified and is working on a fix.';
+                    }
+                    break;
+            }
+        }
+
+        // Check backend connection
+        async function checkConnection() {
+            const btn = document.getElementById('checkStatusBtn');
+            const serverStatus = document.getElementById('serverStatus');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Checking...';
+            serverStatus.innerHTML = '<span class="badge bg-warning">Checking...</span>';
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+                const response = await fetch(HSE_CONFIG.API_BASE_URL + '/actuator/health', {
+                    method: 'GET',
+                    signal: controller.signal,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                clearTimeout(timeoutId);
+
+                if (response.ok) {
+                    serverStatus.innerHTML = '<span class="badge bg-success"><i class="bx bx-check align-middle"></i> Online</span>';
+                    btn.innerHTML = '<i class="bx bx-check-circle align-middle me-1"></i> System Online';
+                    
+                    // Redirect back to previous page or dashboard
+                    setTimeout(() => {
+                        const returnUrl = sessionStorage.getItem('errorReturnUrl') || 'index.html';
+                        sessionStorage.removeItem('errorReturnUrl');
+                        window.location.href = returnUrl;
+                    }, 1500);
+                } else {
+                    throw new Error('Server returned error status');
+                }
+            } catch (error) {
+                console.error('Connection check failed:', error);
+                serverStatus.innerHTML = '<span class="badge bg-danger"><i class="bx bx-x align-middle"></i> Offline</span>';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="bx bx-refresh align-middle me-1"></i> Try Again';
+                
+                // Reset countdown
+                if (autoRetry) {
+                    startCountdown();
+                }
+            }
+        }
+
+        // Countdown timer
+        function startCountdown() {
+            secondsUntilRetry = 30;
+            updateCountdown();
+            
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            countdownInterval = setInterval(() => {
+                secondsUntilRetry--;
+                updateCountdown();
+                
+                if (secondsUntilRetry <= 0) {
+                    clearInterval(countdownInterval);
+                    checkConnection();
+                }
+            }, 1000);
+        }
+
+        function updateCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            if (secondsUntilRetry > 0) {
+                countdownEl.textContent = 'Automatic retry in ' + secondsUntilRetry + ' seconds';
+            } else {
+                countdownEl.textContent = '';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updatePageContent();
+            
+            // Check status button
+            document.getElementById('checkStatusBtn')?.addEventListener('click', checkConnection);
+            
+            // Initial check after 1 second
+            setTimeout(() => {
+                checkConnection();
+            }, 1000);
+            
+            // Start auto-retry countdown if enabled
+            if (autoRetry) {
+                startCountdown();
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            if (autoRetryInterval) {
+                clearInterval(autoRetryInterval);
+            }
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+        });
+    </script>
+
+    </body>
+
+</html>         </div>
+                <!-- end col -->
+            </div>
+            <!-- end row -->
+        </div>
+        <!-- end container -->
+    </div>
+    <!-- end authentication section -->
+
+
+
+    @@include("partials/vendor-scripts.html")
+
+    </body>
+
+</html>

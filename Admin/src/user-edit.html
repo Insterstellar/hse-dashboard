@@ -1,0 +1,186 @@
+@@include("partials/main.html")
+
+    <head>
+
+        @@include("partials/title-meta.html", {"title": "Edit User"})
+
+        @@include("partials/head-css.html")
+
+    </head>
+
+    @@include("partials/body.html")
+
+        <!-- Begin page -->
+        <div id="layout-wrapper">
+
+            @@include("partials/menu.html", {"title": "Edit User"})
+
+            <!-- Start right Content here -->
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="container-fluid">
+
+                        <!-- Page Title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box d-flex align-items-center justify-content-between">
+                                    <h4 class="mb-0">Edit User</h4>
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                            <li class="breadcrumb-item"><a href="users.html">Users</a></li>
+                                            <li class="breadcrumb-item active">Edit</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body text-center py-5">
+                                        <div class="spinner-border text-primary" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                        <p class="mt-2 text-muted">Loading user...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Form -->
+                        <div id="content" style="display: none;">
+                            <div class="row mt-3">
+                                <div class="col-lg-12">
+                                    <form id="userForm" class="needs-validation" novalidate>
+                                        
+                                        <!-- Basic Information -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Basic Information</h4>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="fullName" required 
+                                                            placeholder="Enter full name">
+                                                        <div class="invalid-feedback">Please enter full name</div>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                                                        <input type="text" class="form-control" id="username" required readonly
+                                                            placeholder="Enter username">
+                                                        <small class="text-muted">Username cannot be changed</small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                                        <input type="email" class="form-control" id="email" required 
+                                                            placeholder="Enter email address">
+                                                        <div class="invalid-feedback">Please enter valid email</div>
+                                                    </div>
+
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="phoneNumber" class="form-label">Phone Number</label>
+                                                        <input type="tel" class="form-control" id="phoneNumber" readonly
+                                                            placeholder="Enter phone number">
+                                                        <small class="text-muted">Phone number cannot be changed</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Role & Department -->
+                                        <div class="card mt-3">
+                                            <div class="card-body">
+                                                <h4 class="card-title mb-4">Role & Department</h4>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="role" class="form-label">Role <span class="text-danger">*</span></label>
+                                                        <select class="form-select" id="role" required>
+                                                            <option value="">Select role</option>
+                                                            <option value="ADMIN">Admin</option>
+                                                            <option value="EHS_OFFICER">EHS Officer</option>
+                                                            <option value="SUPERVISOR">Supervisor</option>
+                                                            <option value="WORKER">Worker</option>
+                                                        </select>
+                                                        <div class="invalid-feedback">Please select a role</div>
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="department" class="form-label">Department</label>
+                                                        <input type="text" class="form-control" id="department" 
+                                                            placeholder="Enter department">
+                                                    </div>
+
+                                                    <div class="col-md-4 mb-3">
+                                                        <label for="employeeId" class="form-label">Employee ID</label>
+                                                        <input type="text" class="form-control" id="employeeId" readonly
+                                                            placeholder="Enter employee ID">
+                                                        <small class="text-muted">Employee ID cannot be changed</small>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <div class="form-check form-switch">
+                                                            <input class="form-check-input" type="checkbox" id="active">
+                                                            <label class="form-check-label" for="active">
+                                                                Active User
+                                                            </label>
+                                                        </div>
+                                                        <small class="text-muted">User can log in when active</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Actions -->
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="d-flex gap-2">
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="ri-save-line align-middle me-1"></i> Update User
+                                                    </button>
+                                                    <button type="button" class="btn btn-secondary" id="cancelBtn">
+                                                        Cancel
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                @@include("partials/footer.html")
+            </div>
+
+        </div>
+
+        @@include("partials/right-sidebar.html")
+
+        @@include("partials/vendor-scripts.html")
+        @@include("partials/page-utilities.html")
+
+        <script src="assets/js/config.js"></script>
+        <script src="assets/js/api-utils.js"></script>
+        <script src="assets/js/ui-utils.js"></script>
+        <script src="assets/js/auth.js"></script>
+        <script src="assets/js/auth-guard.js"></script>
+        <script src="assets/js/pages/user-edit.init.js"></script>
+        <script src="assets/js/app.js"></script>
+
+    </body>
+
+</html>
