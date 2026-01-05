@@ -166,7 +166,9 @@
         
         try {
             const dateRange = getDateRange();
+            console.log('Loading department performance with date range:', dateRange);
             const response = await ApiUtils.get(HSE_CONFIG.API.ANALYTICS.DEPARTMENT_PERFORMANCE, dateRange);
+            console.log('Department performance response:', response);
 
             const options = {
                 series: [{
@@ -222,18 +224,17 @@
         
         try {
             const dateRange = getDateRange();
+            console.log('Loading CAPA completion with date range:', dateRange);
             const response = await ApiUtils.get(HSE_CONFIG.API.ANALYTICS.CAPA_COMPLETION, dateRange);
+            console.log('CAPA completion response:', response);
 
+            // Handle backend format: {data: [...], labels: [...]}
+            const capaData = (response && response.data) ? response.data : defaultData;
+            
             const options = {
                 series: [{
-                    name: 'Completed',
-                    data: (response && response.completed) ? response.completed : defaultData
-                }, {
-                    name: 'Pending',
-                    data: (response && response.pending) ? response.pending : defaultData
-                }, {
-                    name: 'Overdue',
-                    data: (response && response.overdue) ? response.overdue : defaultData
+                    name: 'Tasks',
+                    data: capaData
                 }],
                 chart: {
                     type: 'bar',
@@ -278,10 +279,27 @@
         
         try {
             const dateRange = getDateRange();
+            console.log('Loading risk heatmap with date range:', dateRange);
             const response = await ApiUtils.get(HSE_CONFIG.API.ANALYTICS.RISK_HEATMAP, dateRange);
+            console.log('Risk heatmap response:', response);
+
+            // Backend sends {data: [{x, y, value}...]} - convert to heatmap format
+            let series = defaultSeries;
+            if (response && response.data && response.data.length > 0) {
+                // Group data by category/location
+                const grouped = {};
+                response.data.forEach(item => {
+                    if (!grouped[item.x]) grouped[item.x] = [];
+                    grouped[item.x].push({x: item.y, y: item.value});
+                });
+                series = Object.keys(grouped).map(key => ({
+                    name: key,
+                    data: grouped[key]
+                }));
+            }
 
             const options = {
-                series: (response && response.series) ? response.series : defaultSeries,
+                series: series,
                 chart: {
                     type: 'heatmap',
                     height: 350,
@@ -336,7 +354,9 @@
         
         try {
             const dateRange = getDateRange();
+            console.log('Loading inspection scores with date range:', dateRange);
             const response = await ApiUtils.get(HSE_CONFIG.API.ANALYTICS.INSPECTION_SCORES, dateRange);
+            console.log('Inspection scores response:', response);
 
             const options = {
                 series: [{
@@ -391,10 +411,18 @@
         
         try {
             const dateRange = getDateRange();
+            console.log('Loading environmental metrics with date range:', dateRange);
             const response = await ApiUtils.get(HSE_CONFIG.API.ANALYTICS.ENVIRONMENTAL_METRICS, dateRange);
+            console.log('Environmental metrics response:', response);
+
+            // Backend sends {compliant: [], nonCompliant: [], labels: []}
+            const series = (response && response.compliant && response.nonCompliant) ? [
+                { name: 'Compliant', data: response.compliant },
+                { name: 'Non-Compliant', data: response.nonCompliant }
+            ] : defaultSeries;
 
             const options = {
-                series: (response && response.series) ? response.series : defaultSeries,
+                series: series,
                 chart: {
                     type: 'line',
                     height: 350,

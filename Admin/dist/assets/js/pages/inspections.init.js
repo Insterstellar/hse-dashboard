@@ -13,10 +13,13 @@
     async function loadStatistics() {
         try {
             // Get dashboard stats which includes inspection statistics
+            console.log('Fetching inspection statistics from /api/dashboard/stats...');
             const stats = await ApiUtils.get('/api/dashboard/stats');
+            console.log('Dashboard stats received:', stats);
             
             // Extract inspection stats from dashboard response
-            const inspectionStats = stats.inspections || {};
+            const inspectionStats = stats.inspectionStats || {};
+            console.log('Inspection stats:', inspectionStats);
             
             document.getElementById('totalInspections').textContent = inspectionStats.total || 0;
             document.getElementById('scheduledInspections').textContent = inspectionStats.scheduled || 0;
@@ -46,8 +49,14 @@
             populateInspectionsTable(data.content || []);
             updatePaginationInfo(data);
 
-            if (data.totalPages > 1) {
-                UIUtils.buildPagination('paginationContainer', data.number, data.totalPages, (newPage) => {
+            console.log('Inspections pagination data:', {
+                totalPages: data.totalPages,
+                currentPage: data.number,
+                totalElements: data.totalElements
+            });
+            
+            if ((data.totalPages || 0) > 0) {
+                UIUtils.buildPagination('paginationContainer', data.number || 0, data.totalPages || 1, (newPage) => {
                     loadInspections(newPage, currentFilters);
                 });
             } else {
@@ -156,12 +165,16 @@
     }
 
     function updatePaginationInfo(data) {
-        const start = data.number * data.size + 1;
-        const end = Math.min((data.number + 1) * data.size, data.totalElements);
+        const pageNumber = data.number || 0;
+        const pageSize = data.size || 10;
+        const totalElements = data.totalElements || 0;
         
-        document.getElementById('showingStart').textContent = data.totalElements > 0 ? start : 0;
-        document.getElementById('showingEnd').textContent = end;
-        document.getElementById('totalRecords').textContent = data.totalElements;
+        const start = pageNumber * pageSize + 1;
+        const end = Math.min((pageNumber + 1) * pageSize, totalElements);
+        
+        document.getElementById('showingStart').textContent = totalElements > 0 ? start : 0;
+        document.getElementById('showingEnd').textContent = totalElements > 0 ? end : 0;
+        document.getElementById('totalRecords').textContent = totalElements;
     }
 
     function applyFilters() {

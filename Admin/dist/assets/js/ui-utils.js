@@ -122,7 +122,16 @@ const UIUtils = (function() {
 
     // Format date
     function formatDate(dateString, format = 'short') {
+        if (!dateString) {
+            return 'N/A';
+        }
+        
         const date = new Date(dateString);
+        
+        // Check if date is valid
+        if (isNaN(date.getTime())) {
+            return 'N/A';
+        }
         
         switch (format) {
             case 'short':
@@ -144,6 +153,8 @@ const UIUtils = (function() {
                     hour: '2-digit',
                     minute: '2-digit'
                 });
+            case 'relative':
+                return timeAgo(dateString);
             default:
                 return date.toLocaleDateString();
         }
@@ -151,7 +162,17 @@ const UIUtils = (function() {
 
     // Format time ago
     function timeAgo(dateString) {
+        if (!dateString) {
+            return 'N/A';
+        }
+        
         const date = new Date(dateString);
+        
+        // Check if date is valid
+        if (isNaN(date.getTime())) {
+            return 'N/A';
+        }
+        
         const now = new Date();
         const seconds = Math.floor((now - date) / 1000);
 

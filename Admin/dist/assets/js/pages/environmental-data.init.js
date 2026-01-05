@@ -16,10 +16,13 @@
     async function loadStatistics() {
         try {
             // Get dashboard stats which includes environmental statistics
+            console.log('Fetching environmental statistics from /api/dashboard/stats...');
             const stats = await ApiUtils.get('/api/dashboard/stats');
+            console.log('Dashboard stats received:', stats);
             
             // Extract environmental stats from dashboard response
-            const envStats = stats.environmental || {};
+            const envStats = stats.environmentalStats || {};
+            console.log('Environmental stats:', envStats);
             
             document.getElementById('totalRecords').textContent = envStats.totalRecords || 0;
             document.getElementById('airQualityCount').textContent = envStats.airQualityCount || 0;
@@ -132,15 +135,32 @@
         const info = document.getElementById('recordsInfo');
         const pagination = document.getElementById('pagination');
         
-        const start = response.content.length > 0 ? (response.number * response.size) + 1 : 0;
-        const end = start + response.content.length - 1;
-        info.textContent = `Showing ${start} to ${end} of ${response.totalElements} records`;
+        const pageNumber = response.number || 0;
+        const pageSize = response.size || 10;
+        const totalElements = response.totalElements || 0;
+        const contentLength = (response.content || []).length;
+        const totalPages = response.totalPages || 0;
+        
+        const start = contentLength > 0 ? (pageNumber * pageSize) + 1 : 0;
+        const end = contentLength > 0 ? start + contentLength - 1 : 0;
+        info.textContent = `Showing ${start} to ${end} of ${totalElements} records`;
 
-        pagination.innerHTML = UIUtils.buildPagination(
-            response.number,
-            response.totalPages,
-            (page) => loadEnvironmentalData(page)
-        );
+        console.log('Environmental Data pagination data:', {
+            totalPages: totalPages,
+            currentPage: pageNumber,
+            totalElements: totalElements
+        });
+        
+        if (totalPages > 0) {
+            UIUtils.buildPagination(
+                'pagination',
+                pageNumber,
+                totalPages,
+                (page) => loadEnvironmentalData(page)
+            );
+        } else {
+            pagination.innerHTML = '';
+        }
     }
 
     function applyFilters() {

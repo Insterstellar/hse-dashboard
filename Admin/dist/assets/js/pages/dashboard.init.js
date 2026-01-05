@@ -415,70 +415,102 @@ async function loadTrainingAlerts() {
     try {
         // Load expiring training (30 days ahead)
         try {
+            console.log('Fetching expiring training from:', `${API_BASE_URL}/api/training/records/expiring?daysAhead=30`);
+            
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => {
+                console.warn('Fetch timeout - aborting request');
+                controller.abort();
+            }, 5000); // 5 second timeout
+            
             const expiringResponse = await fetch(`${API_BASE_URL}/api/training/records/expiring?daysAhead=30`, {
-                headers: { 'Authorization': `Bearer ${token}` },
-                signal: AbortSignal.timeout(5000) // 5 second timeout
+                headers: { 
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                signal: controller.signal
             });
+            
+            clearTimeout(timeoutId);
+            console.log('Expiring training response status:', expiringResponse.status);
 
             if (expiringResponse.ok) {
                 const expiringData = await expiringResponse.json();
-                console.log('Expiring training data:', expiringData);
+                console.log('Expiring training data received:', expiringData);
                 renderExpiringWidget(expiringData);
                 if (expiringCountEl) {
                     expiringCountEl.textContent = Array.isArray(expiringData) ? expiringData.length : 0;
                 }
             } else {
-                console.warn('Expiring training response not OK:', expiringResponse.status);
+                const errorText = await expiringResponse.text();
+                console.warn('Expiring training response not OK:', expiringResponse.status, errorText);
                 document.getElementById('expiringTrainingWidget').innerHTML = `
                     <div class="text-center py-4">
                         <i class="bx bx-info-circle font-size-36 text-muted mb-3"></i>
-                        <p class="text-muted mb-0">Backend not connected</p>
-                        <small class="text-muted d-block mt-2">Training module requires backend API</small>
+                        <p class="text-muted mb-0">API Error (${expiringResponse.status})</p>
+                        <small class="text-muted d-block mt-2">Check backend endpoint</small>
                     </div>
                 `;
             }
         } catch (expError) {
             console.error('Error loading expiring training:', expError);
+            const errorMsg = expError.name === 'AbortError' ? 'Request timeout (5s)' : expError.message;
             document.getElementById('expiringTrainingWidget').innerHTML = `
                 <div class="text-center py-4">
-                    <i class="bx bx-data font-size-36 text-muted mb-3"></i>
-                    <p class="text-muted mb-0">Service Unavailable</p>
-                    <small class="text-muted d-block mt-2">Please start the backend server</small>
+                    <i class="bx bx-error-circle font-size-36 text-warning mb-3"></i>
+                    <p class="text-muted mb-0">Connection Error</p>
+                    <small class="text-muted d-block mt-2">${errorMsg}</small>
                 </div>
             `;
         }
 
         // Load expired training
         try {
+            console.log('Fetching expired training from:', `${API_BASE_URL}/api/training/records/expired`);
+            
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => {
+                console.warn('Fetch timeout - aborting request');
+                controller.abort();
+            }, 5000); // 5 second timeout
+            
             const expiredResponse = await fetch(`${API_BASE_URL}/api/training/records/expired`, {
-                headers: { 'Authorization': `Bearer ${token}` },
-                signal: AbortSignal.timeout(5000) // 5 second timeout
+                headers: { 
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                signal: controller.signal
             });
+            
+            clearTimeout(timeoutId);
+            console.log('Expired training response status:', expiredResponse.status);
 
             if (expiredResponse.ok) {
                 const expiredData = await expiredResponse.json();
-                console.log('Expired training data:', expiredData);
+                console.log('Expired training data received:', expiredData);
                 renderExpiredWidget(expiredData);
                 if (expiredCountEl) {
                     expiredCountEl.textContent = Array.isArray(expiredData) ? expiredData.length : 0;
                 }
             } else {
-                console.warn('Expired training response not OK:', expiredResponse.status);
+                const errorText = await expiredResponse.text();
+                console.warn('Expired training response not OK:', expiredResponse.status, errorText);
                 document.getElementById('expiredTrainingWidget').innerHTML = `
                     <div class="text-center py-4">
                         <i class="bx bx-info-circle font-size-36 text-muted mb-3"></i>
-                        <p class="text-muted mb-0">Backend not connected</p>
-                        <small class="text-muted d-block mt-2">Training module requires backend API</small>
+                        <p class="text-muted mb-0">API Error (${expiredResponse.status})</p>
+                        <small class="text-muted d-block mt-2">Check backend endpoint</small>
                     </div>
                 `;
             }
         } catch (expError) {
             console.error('Error loading expired training:', expError);
+            const errorMsg = expError.name === 'AbortError' ? 'Request timeout (5s)' : expError.message;
             document.getElementById('expiredTrainingWidget').innerHTML = `
                 <div class="text-center py-4">
-                    <i class="bx bx-data font-size-36 text-muted mb-3"></i>
-                    <p class="text-muted mb-0">Service Unavailable</p>
-                    <small class="text-muted d-block mt-2">Please start the backend server</small>
+                    <i class="bx bx-error-circle font-size-36 text-danger mb-3"></i>
+                    <p class="text-muted mb-0">Connection Error</p>
+                    <small class="text-muted d-block mt-2">${errorMsg}</small>
                 </div>
             `;
         }

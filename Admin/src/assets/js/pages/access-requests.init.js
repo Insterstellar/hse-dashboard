@@ -144,15 +144,32 @@
         const info = document.getElementById('requestsInfo');
         const pagination = document.getElementById('pagination');
         
-        const start = response.content.length > 0 ? (response.number * response.size) + 1 : 0;
-        const end = start + response.content.length - 1;
-        info.textContent = `Showing ${start} to ${end} of ${response.totalElements} requests`;
+        const pageNumber = response.number || 0;
+        const pageSize = response.size || 10;
+        const totalElements = response.totalElements || 0;
+        const contentLength = (response.content || []).length;
+        const totalPages = response.totalPages || 0;
+        
+        const start = contentLength > 0 ? (pageNumber * pageSize) + 1 : 0;
+        const end = contentLength > 0 ? start + contentLength - 1 : 0;
+        info.textContent = `Showing ${start} to ${end} of ${totalElements} requests`;
 
-        pagination.innerHTML = UIUtils.buildPagination(
-            response.number,
-            response.totalPages,
-            (page) => loadRequests(page)
-        );
+        console.log('Access Requests pagination data:', {
+            totalPages: totalPages,
+            currentPage: pageNumber,
+            totalElements: totalElements
+        });
+        
+        if (totalPages > 0) {
+            UIUtils.buildPagination(
+                'pagination',
+                pageNumber,
+                totalPages,
+                (page) => loadRequests(page)
+            );
+        } else {
+            pagination.innerHTML = '';
+        }
     }
 
     window.applyFilters = function() {
