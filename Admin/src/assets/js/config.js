@@ -5,7 +5,8 @@
 
 const HSE_CONFIG = {
     // API Base URL
-    API_BASE_URL: 'http://localhost:8081',
+   // API_BASE_URL: 'http://localhost:8081',
+    API_BASE_URL: 'https://613bc50ec297.ngrok-free.app',
     
     // API Endpoints
     API: {
