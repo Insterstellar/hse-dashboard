@@ -295,9 +295,267 @@
         monthlyComparisonChart.render();
     }
 
+    // Load Training Alerts Widgets
+    async function loadTrainingAlerts() {
+        console.log('Loading training alerts...');
+        
+        const token = localStorage.getItem('jwtToken');
+        const API_BASE_URL = window.HSE_CONFIG?.API?.BASE_URL || 'http://localhost:8081';
+        
+        const expiringCountEl = document.getElementById('expiringCount');
+        const expiredCountEl = document.getElementById('expiredCount');
+        if (expiringCountEl) expiringCountEl.textContent = '0';
+        if (expiredCountEl) expiredCountEl.textContent = '0';
+
+        try {
+            // Load expiring training
+            try {
+                console.log('Fetching expiring training from:', `${API_BASE_URL}/api/training/records/expiring?daysAhead=30`);
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => {
+                    console.warn('Fetch timeout - aborting expiring request');
+                    controller.abort();
+                }, 5000);
+                
+                const expiringResponse = await fetch(`${API_BASE_URL}/api/training/records/expiring?daysAhead=30`, {
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                console.log('Expiring training response status:', expiringResponse.status);
+
+                if (expiringResponse.ok) {
+                    const expiringData = await expiringResponse.json();
+                    console.log('Expiring training data received:', expiringData);
+                    renderExpiringWidget(expiringData);
+                    if (expiringCountEl) {
+                        expiringCountEl.textContent = Array.isArray(expiringData) ? expiringData.length : 0;
+                    }
+                } else {
+                    const errorText = await expiringResponse.text();
+                    console.warn('Expiring training response not OK:', expiringResponse.status, errorText);
+                    document.getElementById('expiringTrainingWidget').innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="bx bx-info-circle font-size-36 text-muted mb-3"></i>
+                            <p class="text-muted mb-0">API Error (${expiringResponse.status})</p>
+                            <small class="text-muted d-block mt-2">Check backend endpoint</small>
+                        </div>
+                    `;
+                }
+            } catch (expError) {
+                console.error('Error loading expiring training:', expError);
+                const errorMsg = expError.name === 'AbortError' ? 'Request timeout (5s)' : expError.message;
+                document.getElementById('expiringTrainingWidget').innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="bx bx-error-circle font-size-36 text-warning mb-3"></i>
+                        <p class="text-muted mb-0">Connection Error</p>
+                        <small class="text-muted d-block mt-2">${errorMsg}</small>
+                    </div>
+                `;
+            }
+
+            // Load expired training
+            try {
+                console.log('Fetching expired training from:', `${API_BASE_URL}/api/training/records/expired`);
+                
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => {
+                    console.warn('Fetch timeout - aborting expired request');
+                    controller.abort();
+                }, 5000);
+                
+                const expiredResponse = await fetch(`${API_BASE_URL}/api/training/records/expired`, {
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    signal: controller.signal
+                });
+                
+                clearTimeout(timeoutId);
+                console.log('Expired training response status:', expiredResponse.status);
+
+                if (expiredResponse.ok) {
+                    const expiredData = await expiredResponse.json();
+                    console.log('Expired training data received:', expiredData);
+                    renderExpiredWidget(expiredData);
+                    if (expiredCountEl) {
+                        expiredCountEl.textContent = Array.isArray(expiredData) ? expiredData.length : 0;
+                    }
+                } else {
+                    const errorText = await expiredResponse.text();
+                    console.warn('Expired training response not OK:', expiredResponse.status, errorText);
+                    document.getElementById('expiredTrainingWidget').innerHTML = `
+                        <div class="text-center py-4">
+                            <i class="bx bx-info-circle font-size-36 text-muted mb-3"></i>
+                            <p class="text-muted mb-0">API Error (${expiredResponse.status})</p>
+                            <small class="text-muted d-block mt-2">Check backend endpoint</small>
+                        </div>
+                    `;
+                }
+            } catch (expError) {
+                console.error('Error loading expired training:', expError);
+                const errorMsg = expError.name === 'AbortError' ? 'Request timeout (5s)' : expError.message;
+                document.getElementById('expiredTrainingWidget').innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="bx bx-error-circle font-size-36 text-danger mb-3"></i>
+                        <p class="text-muted mb-0">Connection Error</p>
+                        <small class="text-muted d-block mt-2">${errorMsg}</small>
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('Fatal error loading training alerts:', error);
+        }
+    }
+
+    function renderExpiringWidget(data) {
+        const widget = document.getElementById('expiringTrainingWidget');
+        if (!widget) return;
+        
+        if (!data || data.length === 0) {
+            widget.innerHTML = `
+                <div class="text-center py-4">
+                    <i class="bx bx-check-circle font-size-48 text-success mb-3"></i>
+                    <h6 class="text-success">All Clear!</h6>
+                    <p class="text-muted mb-0">No training expiring in next 30 days</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '<div class="table-responsive">';
+        html += '<table class="table table-hover table-centered table-nowrap mb-0">';
+
+        data.slice(0, 5).forEach((record) => {
+            const daysText = record.days_until_expiry === 1 ? '1 day' : `${record.days_until_expiry} days`;
+            const userName = record.user_name || 'Unknown User';
+            const trainingName = record.training_type_name || 'Training';
+            const expiryDate = new Date(record.expiry_date).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+            
+            html += `
+                <tr>
+                    <td style="width: 60px;">
+                        <div class="avatar-sm">
+                            <span class="avatar-title rounded-circle bg-warning-subtle text-warning font-size-16">
+                                ${userName.charAt(0).toUpperCase()}
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <h6 class="mb-1 font-size-14">${userName}</h6>
+                        <p class="text-muted mb-0 font-size-12">${trainingName}</p>
+                    </td>
+                    <td class="text-end">
+                        <div class="badge badge-soft-warning font-size-12 mb-1">${daysText}</div>
+                        <p class="text-muted mb-0 font-size-11">${expiryDate}</p>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += '</table></div>';
+        
+        if (data.length > 5) {
+            html += `
+                <div class="text-center mt-3 pt-3 border-top">
+                    <a href="training-records.html?status=EXPIRING_SOON" class="btn btn-sm btn-warning">
+                        <i class="bx bx-list-ul align-middle me-1"></i> View All ${data.length} Records
+                    </a>
+                </div>
+            `;
+        }
+
+        widget.innerHTML = html;
+    }
+
+    function renderExpiredWidget(data) {
+        const widget = document.getElementById('expiredTrainingWidget');
+        if (!widget) return;
+        
+        if (!data || data.length === 0) {
+            widget.innerHTML = `
+                <div class="text-center py-4">
+                    <i class="bx bx-check-circle font-size-48 text-success mb-3"></i>
+                    <h6 class="text-success">All Current!</h6>
+                    <p class="text-muted mb-0">No expired training certifications</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '<div class="table-responsive">';
+        html += '<table class="table table-hover table-centered table-nowrap mb-0">';
+
+        data.slice(0, 5).forEach((record) => {
+            const daysText = Math.abs(record.days_since_expiry) === 1 ? '1 day ago' : `${Math.abs(record.days_since_expiry)} days ago`;
+            const userName = record.user_name || 'Unknown User';
+            const trainingName = record.training_type_name || 'Training';
+            const expiryDate = new Date(record.expiry_date).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+            
+            html += `
+                <tr>
+                    <td style="width: 60px;">
+                        <div class="avatar-sm">
+                            <span class="avatar-title rounded-circle bg-danger-subtle text-danger font-size-16">
+                                ${userName.charAt(0).toUpperCase()}
+                            </span>
+                        </div>
+                    </td>
+                    <td>
+                        <h6 class="mb-1 font-size-14">${userName}</h6>
+                        <p class="text-muted mb-0 font-size-12">${trainingName}</p>
+                    </td>
+                    <td class="text-end">
+                        <div class="badge badge-soft-danger font-size-12 mb-1">${daysText}</div>
+                        <p class="text-muted mb-0 font-size-11">${expiryDate}</p>
+                    </td>
+                </tr>
+            `;
+        });
+
+        html += '</table></div>';
+        
+        if (data.length > 5) {
+            html += `
+                <div class="text-center mt-3 pt-3 border-top">
+                    <a href="training-records.html?status=EXPIRED" class="btn btn-sm btn-danger">
+                        <i class="bx bx-list-ul align-middle me-1"></i> View All ${data.length} Records
+                    </a>
+                </div>
+            `;
+        }
+
+        widget.innerHTML = html;
+    }
+
     // Initialize dashboard on page load
     document.addEventListener('DOMContentLoaded', function() {
         loadDashboard();
+        
+        // Load training alerts after a short delay
+        setTimeout(function() {
+            console.log('Checking for training widget elements...');
+            if (document.getElementById('expiringTrainingWidget') && document.getElementById('expiredTrainingWidget')) {
+                console.log('Training widgets found, loading data...');
+                loadTrainingAlerts();
+            } else {
+                console.warn('Training widgets not found on page');
+            }
+        }, 1000);
         
         // Refresh data every 5 minutes
         setInterval(loadDashboard, 300000);

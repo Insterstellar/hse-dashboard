@@ -29,8 +29,14 @@
             updatePaginationInfo(data);
 
             // Build pagination controls
-            if (data.totalPages > 1) {
-                UIUtils.buildPagination('paginationContainer', data.number, data.totalPages, (newPage) => {
+            console.log('Incidents pagination data:', {
+                totalPages: data.totalPages,
+                currentPage: data.number,
+                totalElements: data.totalElements
+            });
+            
+            if ((data.totalPages || 0) > 0) {
+                UIUtils.buildPagination('paginationContainer', data.number || 0, data.totalPages || 1, (newPage) => {
                     loadIncidents(newPage, currentFilters);
                 });
             } else {

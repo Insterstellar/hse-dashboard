@@ -138,15 +138,32 @@
         const info = document.getElementById('auditInfo');
         const pagination = document.getElementById('pagination');
         
-        const start = response.content.length > 0 ? (response.number * response.size) + 1 : 0;
-        const end = start + response.content.length - 1;
-        info.textContent = `Showing ${start} to ${end} of ${response.totalElements} entries`;
+        const pageNumber = response.number || 0;
+        const pageSize = response.size || 10;
+        const totalElements = response.totalElements || 0;
+        const contentLength = (response.content || []).length;
+        const totalPages = response.totalPages || 0;
+        
+        const start = contentLength > 0 ? (pageNumber * pageSize) + 1 : 0;
+        const end = contentLength > 0 ? start + contentLength - 1 : 0;
+        info.textContent = `Showing ${start} to ${end} of ${totalElements} entries`;
 
-        pagination.innerHTML = UIUtils.buildPagination(
-            response.number,
-            response.totalPages,
-            (page) => loadAuditLogs(page)
-        );
+        console.log('Audit Log pagination data:', {
+            totalPages: totalPages,
+            currentPage: pageNumber,
+            totalElements: totalElements
+        });
+        
+        if (totalPages > 0) {
+            UIUtils.buildPagination(
+                'pagination',
+                pageNumber,
+                totalPages,
+                (page) => loadAuditLogs(page)
+            );
+        } else {
+            pagination.innerHTML = '';
+        }
     }
 
     window.applyFilters = function() {
